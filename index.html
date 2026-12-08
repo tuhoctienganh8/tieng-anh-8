@@ -432,6 +432,18 @@ section{scroll-margin-top:80px}
 .minipic{display:inline-block;width:84px;height:56px;vertical-align:middle;margin-right:8px;background:#eef3ec;border-radius:8px}
 .minipic svg{width:100%;height:100%}
 .emo{font-size:3.4rem;line-height:1}
+body.locked{overflow:hidden}
+.acct{position:fixed;inset:0;z-index:200;background:rgba(43,33,27,.55);display:grid;place-items:center;padding:16px;overflow:auto}
+.acard{background:#fffdf8;border-radius:18px;padding:22px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.ahead{display:flex;gap:12px;align-items:center;margin-bottom:16px}.ahead small{display:block;color:#7a6a58}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:#f1e7d8;border-radius:12px;padding:4px;margin-bottom:14px}
+.atabs button{border:0;background:none;padding:9px;border-radius:9px;font:inherit;font-weight:700;color:#7a6a58;cursor:pointer}.atabs button.on{background:#fff;color:#5e3119;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.acard .fld{display:block;margin-bottom:10px}.acard .fld input,.acard .fld select{width:100%;box-sizing:border-box}
+.acard form .btn{width:100%;margin-top:4px}
+.amsg{min-height:1.2em;margin:10px 0 0;color:#b03a2e;font-weight:600}.amsg.ok{color:#2f6b4f}
+.ateach{margin-top:12px;font-size:.88rem;color:#7a6a58}.ateach summary{cursor:pointer}.ateach form{margin-top:8px;gap:8px}.ateach input{flex:1}
+#aMig .row{flex-direction:column;gap:8px}#aMig .btn{width:100%}
+.acctbtn[data-s=off],.acctbtn[data-s=err]{color:#b03a2e}.acctbtn[data-s=auth]{color:#b03a2e;text-decoration:line-through}
 .gkimg{display:block;max-width:100%;height:auto;border-radius:6px;margin:4px auto}
 .gkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .gkcard .gkc-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -563,6 +575,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
         <div class="seg" id="speed"><button data-r="0.6">Chậm</button><button data-r="0.8">Vừa</button><button data-r="1" >Thường</button><button data-r="1.15">Nhanh</button></div>
       </div>
       <button class="ghost" id="presentBtn" title="Phóng to chữ để chiếu trên tivi">📺 Trình chiếu</button>
+      <button class="ghost acctbtn" id="acctBtn" hidden>👤 <span></span></button>
       <button class="ghost" id="resetBtn">↺ Xóa tiến độ</button>
     </div>
   </div>
@@ -1017,6 +1030,31 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
   <button class="linkbtn" id="tLink">🔐 Chế độ giáo viên</button>
   <form id="tPin" class="tpin" hidden><input id="tPinIn" type="password" inputmode="numeric" placeholder="Mã giáo viên" autocomplete="off"><button class="btn sm">Mở</button></form></footer>
 
+<div class="acct" id="acct" hidden>
+  <div class="acard">
+    <div class="ahead"><span class="logo">E8</span><div><b>Tiếng Anh 8 · Lộ trình ôn tập</b><small>THCS Nguyễn Văn Quỳ · Global Success</small></div></div>
+    <div class="atabs"><button data-t="in" class="on">Đăng nhập</button><button data-t="up">Tạo tài khoản</button></div>
+    <form id="aIn">
+      <label class="fld">Tên đăng nhập<input id="aU" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="VD: an.8a3"></label>
+      <label class="fld">Mật khẩu<input id="aP" type="password" autocomplete="current-password"></label>
+      <button class="btn" type="submit">Đăng nhập</button>
+      <p class="note">Quên mật khẩu? Em nhờ cô đặt lại.</p>
+    </form>
+    <form id="aUp" hidden>
+      <label class="fld">Họ và tên<input id="aName" autocomplete="name" placeholder="VD: Nguyễn Văn An"></label>
+      <label class="fld">Lớp<select id="aCls"><option value="">– Chọn lớp –</option><option>8A3</option><option>8A4</option><option>8A5</option><option>8A6</option></select></label>
+      <label class="fld">Tên đăng nhập<input id="aU2" autocapitalize="off" spellcheck="false" placeholder="Chữ thường không dấu, VD: an.8a3"></label>
+      <label class="fld">Mật khẩu (ít nhất 6 ký tự)<input id="aP2" type="password" autocomplete="new-password"></label>
+      <label class="fld">Nhập lại mật khẩu<input id="aP3" type="password" autocomplete="new-password"></label>
+      <button class="btn" type="submit">Tạo tài khoản</button>
+      <p class="note">Tạo xong, em chờ cô duyệt rồi mới đăng nhập được. Không dùng lại mật khẩu Facebook, Zalo.</p>
+    </form>
+    <div id="aMig" hidden></div>
+    <p class="amsg" id="aMsg"></p>
+    <details class="ateach"><summary>Cô giáo vào bằng mã giáo viên</summary><form id="aTeach" class="row"><input id="aPin" type="password" inputmode="numeric" placeholder="Mã giáo viên" autocomplete="off"><button class="btn sm">Vào</button></form></details>
+  </div>
+</div>
+
 <div class="gloss" id="gloss">
   <button class="spk" id="gspk" aria-label="Nghe"></button>
   <div><b id="gw"></b> <span class="g-ipa" id="gipa"></span><div class="g-vi" id="gvi"></div></div>
@@ -1469,7 +1507,7 @@ function gradeExam(){
   const sk={nghe:{r:0,t:0},lang:{r:0,t:0},doc:{r:0,t:0},viet:{r:0,t:0}};
   Object.entries(parts).forEach(([p,v])=>{sk[SKILL_OF[p]].r+=v.r;sk[SKILL_OF[p]].t+=v.t});
   const right=Object.values(parts).reduce((a,v)=>a+v.r,0);
-  P.exam={total:right*0.25,parts,sk,wrong,at:Date.now()};save();recordStep("test",right*0.25/10);
+  P.exam={total:right*0.25,parts,sk,wrong,at:Date.now()};save();recordStep("test",right*0.25/10);if(typeof queueLog==="function")queueLog("log",{total:totStr(),nghe:skStr("nghe"),lang:skStr("lang"),doc:skStr("doc"),viet:skStr("viet"),detail:detailStr()});
   EX.graded=true;clearInterval(EX.tm);
 }
 function showGrades(){
@@ -2502,6 +2540,8 @@ function renderSubmit(){
   updSend();
 }
 function updSend(){
+  if(typeof API_URL!=="undefined"&&API_URL&&ACCT){$("#sName").value=ACCT.name;$("#sClass").value=ACCT.cls;$("#sName").readOnly=$("#sClass").readOnly=true;$("#sSend").style.display="none";$("#sWarn").textContent="";
+    const q=jget("e8logq",[]).length;$("#sHelp").innerHTML=P.exam?(q?`⏳ Còn ${q} kết quả chưa gửi được (đang mất mạng). Trang sẽ tự gửi lại khi có mạng.`:`✅ Kết quả bài kiểm tra đã <b>tự động gửi cho cô</b> ngay khi em nộp bài. Em không cần làm gì thêm.`):"Em làm bài kiểm tra ở Bước 6. Khi em bấm Nộp bài, kết quả sẽ tự động gửi cho cô.";return}
   const n=$("#sName").value.trim(),c=$("#sClass").value.trim();
   const warn=[];if(!P.exam)warn.push("Em làm bài kiểm tra ở Bước 6 và bấm Nộp bài trước nhé.");if(!n||!c)warn.push("Em điền họ tên và lớp.");
   $("#sWarn").textContent=warn.join(" ");
@@ -4313,7 +4353,7 @@ function makeReview(cfg){
     const parts={},wrong=[];
     X.parts.forEach(pt=>{parts[pt.p]={r:0,t:pt.qs.length};pt.qs.forEach(q=>{if(correctOf(q,X.A[q.n]))parts[pt.p].r++;else wrong.push(q.n)})});
     const right=Object.values(parts).reduce((s,v)=>s+v.r,0),total=right*0.25,prev=R.S.res[X.id];
-    R.S.res[X.id]={total,parts,wrong,at:Date.now(),best:Math.max(total,prev?prev.best:0),n:(prev?prev.n:0)+1};R.S.last=X.id;save();
+    R.S.res[X.id]={total,parts,wrong,at:Date.now(),best:Math.max(total,prev?prev.best:0),n:(prev?prev.n:0)+1};R.S.last=X.id;save();if(typeof queueLog==="function")queueLog("mock",{ky:cfg.key==="gk1"?"Giữa kì I":"Cuối kì I",de:cfg.exams[X.id].name,total:fmtPt(total),parts:Object.keys(parts).map(p=>p+" "+parts[p].r+"/"+parts[p].t).join(", "),wrong:wrong.join(", ")});
     a.forEach(q=>{
       const d=$$(`.rvBody .eq[data-n="${q.n}"]`),v=X.A[q.n],ok=correctOf(q,v);
       d.classList.add(ok?"right":"wrong");
@@ -4392,6 +4432,82 @@ const REV={
    examLabel:"Thi thử cuối HK I",meta:"40 câu · 8 phần · 60 phút · câu hỏi lấy từ đề cương",
    exams:{A:{name:"Đề A",build:()=>ckBuild("A")},B:{name:"Đề B",build:()=>ckBuild("B")}},prac:()=>ckPrac(),refTitle:"Tóm tắt lý thuyết đề cương (Phần B, C)",ref:CK_REF})};
 
+/* ================= TÀI KHOẢN HỌC SINH + ĐỒNG BỘ GOOGLE SHEET ================= */
+const API_URL="";   /* link ứng dụng web Apps Script (…/exec). Để trống = chạy như cũ, không cần đăng nhập */
+const SYNC_RE=/^(u\d{1,2}p|gk1|ck1|e8unit)$/;
+const _origSet=Storage.prototype.setItem;
+const rawSet=(k,v)=>{try{_origSet.call(localStorage,k,v)}catch(e){}};
+const rawGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const rawDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const jget=(k,d)=>{try{return JSON.parse(rawGet(k))??d}catch(e){return d}};
+let ACCT=jget("e8acct",null),dirty=jget("e8dirty",{}),syncTm=null,syncing=false;
+if(API_URL)Storage.prototype.setItem=function(k,v){_origSet.call(this,k,v);
+  if(this===localStorage&&ACCT&&SYNC_RE.test(k)){dirty[k]=1;rawSet("e8dirty",JSON.stringify(dirty));clearTimeout(syncTm);syncTm=setTimeout(syncNow,2500)}};
+async function api(d){const r=await fetch(API_URL,{method:"POST",body:JSON.stringify(d)});return r.json()}
+async function sha256(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const syncKeys=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SYNC_RE.test(k))a.push(k)}}catch(e){}return a};
+function progSummary(){
+  const out=Object.keys(UD).map(Number).sort((a,b)=>a-b).map(n=>{try{const p=progOf(n);return p.done?`U${n} ${p.done}/6`:""}catch(e){return ""}}).filter(Boolean);
+  const g=k=>(jget(k,{})||{}).step||0,a=g("gk1"),b=g("ck1");if(a)out.push("Giữa kì "+a+"/8");if(b)out.push("Cuối kì "+b+"/8");
+  return out.join(" · ")||"Chưa học";
+}
+function syncState(s){const b=$("#acctBtn");if(!b)return;b.dataset.s=s;b.title={ok:"Đã lưu lên máy chủ",off:"Đang mất mạng – tiến độ được giữ trên máy và sẽ tự gửi lại",err:"Chưa lưu được, trang sẽ thử lại",auth:"Cần đăng nhập lại"}[s]||""}
+async function syncNow(){
+  if(!API_URL||!ACCT||syncing)return;const keys=Object.keys(dirty);if(!keys.length)return;
+  syncing=true;const items={};keys.forEach(k=>items[k]=rawGet(k)||"");
+  try{const r=await api({action:"save",u:ACCT.u,tok:ACCT.tok,items,summary:progSummary()});
+    if(r.ok){keys.forEach(k=>delete dirty[k]);rawSet("e8dirty",JSON.stringify(dirty));syncState("ok")}
+    else if(r.auth===false)sessionLost();else syncState("err")}
+  catch(e){syncState("off")}finally{syncing=false}
+}
+function queueLog(action,row){if(!API_URL||!ACCT)return;const q=jget("e8logq",[]);q.push({action,row,u:ACCT.u,tok:ACCT.tok});rawSet("e8logq",JSON.stringify(q));flushLogs()}
+async function flushLogs(){
+  if(!API_URL)return;let q=jget("e8logq",[]);
+  while(q.length){const x=q[0];try{const r=await api({action:x.action,u:x.u,tok:x.tok,row:x.row});if(!r.ok&&r.auth!==false)break}catch(e){syncState("off");break}
+    q.shift();rawSet("e8logq",JSON.stringify(q))}
+}
+setInterval(()=>{syncNow();flushLogs()},30000);addEventListener("online",()=>{syncNow();flushLogs()});
+addEventListener("pagehide",()=>{if(!API_URL||!ACCT||!Object.keys(dirty).length||!navigator.sendBeacon)return;const items={};Object.keys(dirty).forEach(k=>items[k]=rawGet(k)||"");
+  navigator.sendBeacon(API_URL,new Blob([JSON.stringify({action:"save",u:ACCT.u,tok:ACCT.tok,items,summary:progSummary()})],{type:"text/plain"}))});
+function sessionLost(){ACCT=null;rawDel("e8acct");syncState("auth");showAcct("Phiên đăng nhập đã hết hoặc tài khoản đang chờ duyệt. Em đăng nhập lại nhé.")}
+/* ---- màn hình đăng nhập ---- */
+function showAcct(msg){$("#acct").hidden=false;document.body.classList.add("locked");aTab("in");if(msg)aMsg(msg)}
+const aMsg=(t,ok)=>{const m=$("#aMsg");m.textContent=t||"";m.className="amsg"+(ok?" ok":"")};
+function aTab(t){document.querySelectorAll("#acct .atabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));$("#aIn").hidden=t!=="in";$("#aUp").hidden=t!=="up";$("#aMig").hidden=true;aMsg("")}
+document.querySelectorAll("#acct .atabs button").forEach(b=>b.onclick=()=>aTab(b.dataset.t));
+const busy=(f,on)=>{const b=f.querySelector("button[type=submit],button:not([type])");if(b){b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?"Đang xử lý…":b.dataset.t}};
+$("#aUp").onsubmit=async e=>{e.preventDefault();const f=e.target,name=$("#aName").value.trim(),cls=$("#aCls").value,u=$("#aU2").value.trim().toLowerCase(),p=$("#aP2").value,p2=$("#aP3").value;
+  if(name.split(" ").length<2)return aMsg("Em nhập đầy đủ họ và tên.");if(!cls)return aMsg("Em chọn lớp.");
+  if(!/^[a-z0-9._]{3,20}$/.test(u))return aMsg("Tên đăng nhập chỉ gồm chữ thường không dấu, số, dấu chấm hoặc gạch dưới (3–20 ký tự). Ví dụ: an.8a3");
+  if(p.length<6)return aMsg("Mật khẩu cần ít nhất 6 ký tự.");if(p!==p2)return aMsg("Hai lần nhập mật khẩu chưa giống nhau.");
+  busy(f,true);try{const r=await api({action:"register",u,name,cls,h:await sha256("tienganh8:"+u+":"+p)});
+    if(r.ok){aTab("in");$("#aU").value=u;aMsg("✅ Đã tạo tài khoản "+u+". Em chờ cô duyệt rồi đăng nhập nhé.",true)}else aMsg(r.err)}
+  catch(err){aMsg("Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại.")}finally{busy(f,false)}};
+$("#aIn").onsubmit=async e=>{e.preventDefault();const f=e.target,u=$("#aU").value.trim().toLowerCase(),p=$("#aP").value;if(!u||!p)return aMsg("Em nhập tên đăng nhập và mật khẩu.");
+  busy(f,true);try{const r=await api({action:"login",u,h:await sha256("tienganh8:"+u+":"+p)});
+    if(!r.ok)return aMsg(r.err);
+    const acct={u:r.u,tok:r.tok,name:r.name,cls:r.cls},server=r.data||{},local=syncKeys().filter(k=>/^u\d+p$|gk1|ck1/.test(k)&&(rawGet(k)||"").length>40);
+    if(!Object.keys(server).length&&local.length){
+      $("#aIn").hidden=true;$("#aUp").hidden=true;const m=$("#aMig");m.hidden=false;
+      m.innerHTML=`<p>Chào <b>${acct.name}</b>! Máy này đang có tiến độ học chưa thuộc tài khoản nào (${progSummary()}).</p><p><b>Đây có phải là bài em đã làm không?</b></p><div class="row"><button class="btn" id="mYes">Đúng, chuyển vào tài khoản của em</button><button class="btn light" id="mNo">Không, em bắt đầu mới</button></div>`;
+      $("#mYes").onclick=()=>finishLogin(acct,null,true);$("#mNo").onclick=()=>finishLogin(acct,{},false);return}
+    finishLogin(acct,server,false)}
+  catch(err){aMsg("Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại.")}finally{busy(f,false)}};
+function finishLogin(acct,server,keepLocal){
+  if(!keepLocal){syncKeys().forEach(rawDel);Object.entries(server||{}).forEach(([k,v])=>{if(SYNC_RE.test(k)&&v)rawSet(k,String(v))})}
+  else{const d={};syncKeys().forEach(k=>d[k]=1);rawSet("e8dirty",JSON.stringify(d))}
+  rawSet("e8acct",JSON.stringify(acct));rawSet("u4name",acct.name);rawSet("u4class",acct.cls);location.reload();
+}
+$("#aTeach").onsubmit=async e=>{e.preventDefault();if(await pinOK($("#aPin").value)){TEACHER=true;rawSet("u4teacher","1");$("#acct").hidden=true;document.body.classList.remove("locked");renderTeacher();route();toast("Đã vào chế độ giáo viên.")}else aMsg("Mã giáo viên không đúng.")};
+/* ---- nút tài khoản trên thanh trên cùng ---- */
+let outArmed=false;
+function renderAcctBtn(){const b=$("#acctBtn");if(!b)return;b.hidden=!(API_URL&&ACCT);if(ACCT)b.querySelector("span").textContent=ACCT.name.split(" ").slice(-1)[0]+" · "+ACCT.cls}
+$("#acctBtn").onclick=async()=>{
+  if(!outArmed){outArmed=true;toast(`Em đang đăng nhập: ${ACCT.name} (${ACCT.u}). Bấm nút này lần nữa để đăng xuất.`);setTimeout(()=>outArmed=false,4000);return}
+  outArmed=false;toast("Đang lưu tiến độ…");await syncNow();await flushLogs();
+  syncKeys().forEach(rawDel);["e8acct","e8dirty","u4name","u4class"].forEach(rawDel);location.reload();
+};
+
 /* ---------- INIT ---------- */
 document.querySelectorAll("#speed button").forEach(b=>b.onclick=()=>{setRate(parseFloat(b.dataset.r));speak("This is the reading speed.")});setRate(RATE);
 renderChips();renderVocab();quiz($("#rquiz"),READQ,"read",(r,n)=>recordStep("read",r/n));newListen();renderFill();newGame();
@@ -4411,6 +4527,7 @@ document.querySelectorAll("#tvStage button").forEach(x=>x.addEventListener("clic
 $("#tvSize").onchange=()=>{TV.size=Math.max(1,+$("#tvSize").value||40);try{localStorage.setItem("u4size",TV.size)}catch(e){}drawTV()};
 document.querySelectorAll("#wsSteps input,#wsLv,#wsKey,#wsHint").forEach(x=>x.onchange=renderWS);$("#wsPrint").onclick=printWS;
 renderTeacher();route();fitBar();
+renderAcctBtn();if(API_URL){if(!ACCT&&!TEACHER)showAcct();else if(ACCT){syncNow();flushLogs()}}
 </script>
 </body>
 </html>

@@ -150,6 +150,11 @@ section.block{margin-bottom:16px}
   <div class="card">
     <details class="paste" id="pasteBox" open>
       <summary>Dữ liệu từ Google Sheet</summary>
+      <div class="row" id="apiRow" style="margin-top:10px;gap:8px;align-items:center" hidden>
+        <input id="apiKey" type="password" placeholder="Mã thống kê" autocomplete="off" style="flex:0 1 200px;padding:9px 12px;border-radius:10px;border:1px solid #d9c9b0;font:inherit">
+        <button class="btn" id="apiLoad">⬇ Tải kết quả mới nhất</button>
+        <span class="hint">Kết quả học sinh tự gửi về khi nộp bài kiểm tra.</span>
+      </div>
       <p class="hint" style="margin-top:8px">Mở Google Sheet câu trả lời → bấm vào ô góc trên bên trái để chọn tất cả (hoặc <b>Ctrl + A</b>) → <b>Ctrl + C</b> → bấm vào ô bên dưới → <b>Ctrl + V</b>. Nhớ chép cả dòng tiêu đề.</p>
       <textarea id="raw" placeholder="Dấu thời gian	Họ và tên	Lớp	Điểm tổng	Nghe	Ngữ âm - Từ vựng - Ngữ pháp	Đọc hiểu	Viết	Chi tiết câu sai"></textarea>
       <div class="row" style="margin-top:12px">
@@ -419,6 +424,13 @@ function load(text,demo){
   }catch(e){m.className="msg err";m.textContent=e.message;}
 }
 $("#go").onclick=()=>load($("#raw").value,false);
+const API_URL="";
+if(API_URL){$("#apiRow").hidden=false;try{$("#apiKey").value=localStorage.getItem("e8statkey")||""}catch(e){}}
+$("#apiLoad").onclick=async e=>{const m=$("#msg"),k=$("#apiKey").value.trim();if(!k){m.className="msg err";m.textContent="Cô nhập mã thống kê.";return}
+  e.target.disabled=true;m.className="msg";m.textContent="Đang tải…";
+  try{const r=await (await fetch(API_URL,{method:"POST",body:JSON.stringify({action:"results",key:k})})).json();
+    if(!r.ok)throw new Error(r.err||"Không tải được.");try{localStorage.setItem("e8statkey",k)}catch(_){}
+    $("#raw").value=r.tsv;load(r.tsv,false)}catch(err){m.className="msg err";m.textContent=err.message==="Failed to fetch"?"Không kết nối được. Cô kiểm tra mạng.":err.message}finally{e.target.disabled=false}};
 $("#demo").onclick=()=>load(demoData(),true);
 let armed=false;
 $("#clear").onclick=e=>{if(!armed){armed=true;e.target.textContent="Bấm lần nữa để xóa";setTimeout(()=>{armed=false;e.target.textContent="Xóa dữ liệu"},3000);return}
