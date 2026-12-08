@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thống kê kết quả – Tiếng Anh 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6efe2; --card:#fffaf1; --ink:#2b211b; --muted:#6f6257; --faint:#9a8d80;
+  --wood:#8a4b2a; --wood-d:#5e3119; --line:#e6dccb;
+  --good:#2f6b4f; --good-l:#dcebdf; --warn:#a86a10; --warn-l:#fbefd4; --bad:#b8432f; --bad-l:#f7dcd5;
+  --bar:#2f6b4f; --track:#ece4d6;
+  --shadow:0 2px 0 rgba(94,49,25,.06),0 8px 24px -14px rgba(94,49,25,.25); --r:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.5}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f1e2c6,var(--paper))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wood)}
+h1{margin:.25rem 0 .3rem;font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0;color:var(--muted);max-width:70ch}
+main{padding:22px 0 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+h2{font-size:1.15rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-weight:700;background:var(--wood);color:#fff;box-shadow:0 3px 0 var(--wood-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--wood-d)}
+.btn.light{background:#fff;color:var(--wood-d);border:1px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.sm{padding:5px 10px;font-size:.8rem;border-radius:9px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:.85rem;font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+textarea:focus{outline:none;border-color:var(--wood)}
+details.paste summary{cursor:pointer;font-weight:700;list-style:none}
+details.paste summary::-webkit-details-marker{display:none}
+details.paste summary::before{content:"▸ ";color:var(--wood)}
+details.paste[open] summary::before{content:"▾ "}
+.msg{font-size:.88rem;margin-top:10px;font-weight:600}
+.msg.err{color:var(--bad)}
+.msg.ok{color:var(--good)}
+.demo{display:none;background:var(--warn-l);border:1px solid #efd9a6;color:#7a4e0c;border-radius:12px;padding:10px 14px;font-weight:600;font-size:.9rem;margin:16px 0 0}
+.demo.show{display:block}
+
+.filters{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 16px}
+.filters label{font-size:.85rem;color:var(--muted);font-weight:600;display:flex;gap:8px;align-items:center}
+select{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+.seg{display:inline-flex;background:var(--track);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:5px 12px;font-weight:600;font-size:.82rem;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--wood-d)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi .lbl{font-size:.82rem;color:var(--muted);font-weight:600}
+.kpi .val{font-size:2rem;font-weight:800;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:1rem;color:var(--muted);font-weight:600}
+.kpi .foot{font-size:.8rem;color:var(--faint);margin-top:2px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.bars{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.bar{display:grid;grid-template-columns:170px 1fr 54px;gap:10px;align-items:center;position:relative}
+.bar .nm{font-size:.9rem;font-weight:600}
+.bar .tr{height:14px;background:var(--track);border-radius:4px;overflow:hidden;position:relative}
+.bar .tr i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0;transition:width .4s}
+.bar .tr .mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--faint)}
+.bar .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bar:hover .tr i{filter:brightness(1.12)}
+.parts .bar{grid-template-columns:230px 1fr 54px}
+.legendnote{font-size:.78rem;color:var(--faint);margin-top:12px;display:flex;align-items:center;gap:6px}
+.legendnote b{display:inline-block;width:2px;height:12px;background:var(--faint)}
+.dist{display:flex;gap:3px;height:14px;border-radius:4px;overflow:hidden;background:var(--track)}
+.dist span{display:block;height:100%}
+.distrow{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin-top:12px;font-size:.9rem;font-weight:600}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:14px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:.8rem;padding:6px 10px;border-radius:8px;z-index:30;opacity:0;transition:opacity .12s;max-width:260px}
+.tip.show{opacity:1}
+
+.tbl-wrap{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 8px;border-bottom:2px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.num,td.num{text-align:center}
+th .ar{color:var(--faint)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#fff}
+.cell{display:inline-block;min-width:74px;border-radius:8px;padding:3px 8px;font-weight:700;font-variant-numeric:tabular-nums;font-size:.85rem}
+.cell.g{background:var(--good-l);color:var(--good)}
+.cell.w{background:var(--warn-l);color:var(--warn)}
+.cell.b{background:var(--bad-l);color:var(--bad)}
+.cell.n{background:transparent;color:var(--faint);font-weight:500}
+.cell .ic{margin-right:4px}
+.weak{font-weight:600;font-size:.85rem}
+.asrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed var(--line)}
+.aschips{display:flex;flex-wrap:wrap;gap:4px}
+.pchip{background:var(--track);color:var(--ink)}
+.kb .bar{grid-template-columns:210px 1fr 54px}
+@media (max-width:860px){.kb .bar{grid-template-columns:120px 1fr 46px}}
+.pchip{display:inline-block;font-size:.75rem;font-weight:700;border-radius:6px;padding:2px 6px;margin:1px 3px 1px 0;white-space:nowrap}
+.pchip.g{background:var(--good-l);color:var(--good)}.pchip.w{background:var(--warn-l);color:var(--warn)}.pchip.n{background:var(--bad-l);color:var(--bad)}
+.att{color:var(--faint);font-size:.8rem}
+
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.grp{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.grp h3{margin:0 0 2px;font-size:.98rem}
+.grp .cnt{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.grp ul{margin:0;padding-left:18px;font-size:.88rem}
+.grp li{margin:2px 0}
+.grp .none{color:var(--faint);font-size:.85rem}
+.grp .todo{margin-top:8px;font-size:.8rem;color:var(--faint)}
+
+.ptag{font-size:.75rem;font-weight:700;color:var(--wood);background:var(--warn-l);border-radius:6px;padding:2px 6px;text-align:center}
+.itrow .ans{color:var(--good);font-weight:600;font-size:.8rem}
+.it h3{font-size:.95rem;margin:0 0 8px}
+.itrow{display:grid;grid-template-columns:44px 1fr 150px 46px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.85rem}
+.itrow .q{color:var(--ink)}
+.itrow .q b{color:var(--wood)}
+.itrow .tr{height:10px;background:var(--track);border-radius:3px;overflow:hidden}
+.itrow .tr i{display:block;height:100%;background:var(--bad);border-radius:0 3px 3px 0}
+.itrow .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.empty{color:var(--faint);font-size:.88rem;padding:8px 0}
+section.block{margin-bottom:16px}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-160%);visibility:hidden;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:50;transition:transform .25s;font-size:.9rem}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+#dash{display:none}
+#dash.on{display:block}
+@media (max-width:860px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid2,.items{grid-template-columns:1fr}
+  .groups{grid-template-columns:1fr 1fr}
+  .bar,.distrow,.parts .bar{grid-template-columns:120px 1fr 46px}
+  .itrow{grid-template-columns:36px 1fr 60px 40px}
+  .distrow{grid-template-columns:110px 1fr}
+}
+@media (max-width:520px){.groups{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Dành cho giáo viên · Tiếng Anh 8 · Unit 1–6</div>
+    <h1>Thống kê kết quả ôn tập</h1>
+    <p class="sub">Dán dữ liệu từ Google Sheet của form nộp bài (Đề luyện tập các Unit) để xem học sinh nào còn yếu kỹ năng nào, phần nào của đề và câu nào cả lớp hay sai.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <details class="paste" id="pasteBox" open>
+      <summary>Dữ liệu từ Google Sheet</summary>
+      <p class="hint" style="margin-top:8px">Mở Google Sheet câu trả lời → bấm vào ô góc trên bên trái để chọn tất cả (hoặc <b>Ctrl + A</b>) → <b>Ctrl + C</b> → bấm vào ô bên dưới → <b>Ctrl + V</b>. Nhớ chép cả dòng tiêu đề.</p>
+      <textarea id="raw" placeholder="Dấu thời gian	Họ và tên	Lớp	Điểm tổng	Nghe	Ngữ âm - Từ vựng - Ngữ pháp	Đọc hiểu	Viết	Chi tiết câu sai"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="go">Phân tích</button>
+        <button class="btn light" id="demo">Xem với dữ liệu mẫu</button>
+        <button class="btn light" id="clear">Xóa dữ liệu</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </details>
+    <div class="demo" id="demoNote">Đang hiển thị dữ liệu mẫu (tên học sinh tự đặt) để cô xem trước. Dán dữ liệu thật rồi bấm “Phân tích” để thay thế.</div>
+  </div>
+
+  <div id="dash">
+    <div class="filters">
+      <label>Unit <select id="fUnit"></select></label>
+      <label>Lớp <select id="fClass"></select></label>
+      <label>Khi một em nộp nhiều lần, lấy
+        <span class="seg" id="fMode"><button data-m="last" class="on">Lần mới nhất</button><button data-m="best">Lần điểm cao nhất</button></span>
+      </label>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="lbl">Học sinh đã nộp</div><div class="val" id="kN">–</div><div class="foot" id="kSub"></div></div>
+      <div class="card kpi"><div class="lbl">Điểm trung bình</div><div class="val" id="kAvg">–</div><div class="foot" id="kAvgSub">Thang điểm 10</div></div>
+      <div class="card kpi"><div class="lbl">Kỹ năng yếu nhất của lớp</div><div class="val" id="kWeak" style="font-size:1.35rem;margin-top:10px">–</div><div class="foot" id="kWeakSub"></div></div>
+      <div class="card kpi"><div class="lbl">Học sinh cần hỗ trợ</div><div class="val" id="kHelp">–</div><div class="foot">Kỹ năng dưới 50% hoặc qua bước có hỗ trợ</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Tỉ lệ làm đúng theo kỹ năng</h2>
+        <p class="hint">Trung bình của cả lớp ở 4 nhóm kỹ năng trong đề.</p>
+        <div class="bars" id="bars"></div>
+        <div class="legendnote"><b></b> vạch mốc 80% (mức “Tốt”)</div>
+      </div>
+      <div class="card">
+        <h2>Phổ điểm</h2>
+        <p class="hint">Số học sinh theo mức điểm tổng.</p>
+        <div class="bars" id="bands"></div>
+      </div>
+    </div>
+
+    <section class="card block">
+      <h2>Tỉ lệ làm đúng theo từng phần của đề</h2>
+      <p class="hint">Phần nào thấp là dạng bài cả lớp cần luyện thêm.</p>
+      <div class="bars parts" id="parts"></div>
+    </section>
+
+    <section class="card block">
+      <div class="row" style="justify-content:space-between">
+        <div><h2>Nhóm học sinh cần hỗ trợ theo kỹ năng</h2><p class="hint" style="margin:0">Những em dưới 50% ở từng kỹ năng, xếp từ thấp đến cao.</p></div>
+        <button class="btn light sm" id="copyGroups">📋 Sao chép danh sách</button>
+      </div>
+      <div class="groups" id="groups"></div>
+    </section>
+
+    <section class="card block">
+      <h2>🤝 Học sinh cần cô hỗ trợ trực tiếp</h2>
+      <p class="hint">Em dưới 5 điểm, hoặc đã làm một bước 3 lần chưa đạt nên được mở bước sau có hỗ trợ. Kèm 2 kiến thức em sai nhiều nhất.</p>
+      <div id="assistBox"></div>
+    </section>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Kiến thức cả lớp hay sai</h2>
+        <p class="hint">Số học sinh từng sai ở mỗi kiến thức, tổng hợp từ mọi bài em đã làm trên trang (không chỉ bài kiểm tra).</p>
+        <div class="bars kb" id="tagsBox"></div>
+      </div>
+      <div class="card">
+        <h2>Tiến bộ theo thời gian</h2>
+        <p class="hint">Điểm trung bình các lượt nộp theo từng ngày.</p>
+        <div class="bars" id="trendBox"></div>
+        <p class="hint" id="trendNote" style="margin-top:12px"></p>
+      </div>
+    </div>
+
+    <section class="card block">
+      <h2>Bảng điểm từng học sinh</h2>
+      <p class="hint">Bấm vào tiêu đề cột để sắp xếp. Ô màu đỏ là kỹ năng cần hỗ trợ. Cột “Luyện bổ trợ” cho biết em đã làm được mấy mức (trên 3) ở những phần được mở bài luyện.</p>
+      <div class="tbl-wrap"><table id="tbl"></table></div>
+    </section>
+
+    <section class="card block">
+      <h2>10 câu cả lớp sai nhiều nhất</h2>
+      <p class="hint">Tỉ lệ học sinh làm sai câu đó. Gợi ý: chữa kỹ những câu trên 40% trên lớp.</p>
+      <div id="items"></div>
+    </section>
+  </div>
+</main>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---- Câu hỏi của Đề luyện tập Unit 4 (khớp với trang ôn tập) ---- */
+const QTS = {5:{"1": {"p": "I", "t": "Lan's family cleans and decorates the house before Tết.", "a": "True"}, "2": {"p": "I", "t": "Lan's mother buys a peach tree.", "a": "False"}, "3": {"p": "I", "t": "They pray at the family altar at midnight.", "a": "True"}, "4": {"p": "I", "t": "Lan's grandparents give the children books.", "a": "False"}, "5": {"p": "II", "t": "Which word has the underlined part pronounced differently from that of the others? A. think  B. bank  C. lantern  D. monk", "a": "C. lantern"}, "6": {"p": "II", "t": "Which word has a different stress pattern from that of the others? A. offering  B. lantern  C. contestant  D. worship", "a": "C. contestant"}, "7": {"p": "II", "t": "On the 23rd day of the last lunar month, people _______ carp into rivers and lakes.", "a": "A. release"}, "8": {"p": "II", "t": "Children learn good table _______ from their parents.", "a": "A. manners"}, "9": {"p": "II", "t": "Thousands of festival _______ came to watch the lion dance.", "a": "A. goers"}, "10": {"p": "II", "t": "My uncle is _______ monk at a pagoda in Huế.", "a": "A. a"}, "11": {"p": "II", "t": "At the Mid-Autumn Festival, children admire _______ moon.", "a": "C. the"}, "12": {"p": "II", "t": "_______ Tết is a time for family reunion.", "a": "D. Ø"}, "13": {"p": "II", "t": "A: “Happy New Year! I wish you good health.” – B: “_______”", "a": "A. Thank you. The same to you!"}, "14": {"p": "II", "t": "A: “In Viet Nam, we shouldn't sweep the floor on the first day of Tết.” – B: “_______”", "a": "A. Really? I didn't know that."}, "15": {"p": "III", "t": "What does the sign tell visitors to do?", "a": "B. Take off their shoes and wear suitable clothes."}, "16": {"p": "III", "t": "When does the lantern festival start?", "a": "B. At 6 p.m. on the full moon night"}, "17": {"p": "IV", "t": "Whale worship is a custom in mountain villages.", "a": "False"}, "18": {"p": "IV", "t": "Fishermen believe that whales protect them at sea.", "a": "True"}, "19": {"p": "IV", "t": "Villagers build temples to worship whales.", "a": "True"}, "20": {"p": "IV", "t": "The whale festival is held every two years.", "a": "False"}, "21": {"p": "IV", "t": "What do people pray for during the festival?", "a": "A. Good weather and a lot of fish"}, "22": {"p": "IV", "t": "What is the passage mainly about?", "a": "B. Whale worship and the whale festival"}, "23": {"p": "V", "t": "Chỗ trống (23) trong đoạn văn", "a": "A. ornamental"}, "24": {"p": "V", "t": "Chỗ trống (24) trong đoạn văn", "a": "A. reunion"}, "25": {"p": "V", "t": "Chỗ trống (25) trong đoạn văn", "a": "C. the"}, "26": {"p": "V", "t": "Chỗ trống (26) trong đoạn văn", "a": "A. longevity"}, "27": {"p": "V", "t": "Chỗ trống (27) trong đoạn văn", "a": "B. away"}, "28": {"p": "V", "t": "Chỗ trống (28) trong đoạn văn", "a": "C. worship"}, "29": {"p": "VI", "t": "We hang _______ lanterns in front of the house. (decorate)", "a": "decorative"}, "30": {"p": "VI", "t": "Tết is the most _______ festival in Viet Nam. (tradition)", "a": "traditional"}, "31": {"p": "VI", "t": "The lion dance _______ was amazing. (perform)", "a": "performance"}, "32": {"p": "VI", "t": "The _______ of the contest got a big prize. (win)", "a": "winner"}, "33": {"p": "VI", "t": "People visit the pagoda to pray for good health and _______. (lucky)", "a": "luck"}, "34": {"p": "VI", "t": "The opening ceremony was very _______. (impress)", "a": "impressive"}, "35": {"p": "VII", "t": "People go to the pagoda and ask for good health. → People go to the pagoda to _______ good health.", "a": "pray for"}, "36": {"p": "VII", "t": "They ask the Kitchen Gods to give them luck. → They _______ the Kitchen Gods for luck.", "a": "pray to"}, "37": {"p": "VIII", "t": "Lan likes watching dragon dances very much. (use “keen”)", "a": "Lan is keen on watching dragon dances"}, "38": {"p": "VIII", "t": "It was raining. Many people still went to the festival. (use “but”)", "a": "It was raining, but many people still went to the festival"}, "39": {"p": "VIII", "t": "My grandma cooks bánh chưng better than my mum. (use “worse”)", "a": "My mum cooks bánh chưng worse than my grandma"}, "40": {"p": "VIII", "t": "Watching the lion dance is my favourite activity at the festival. (use “adore”)", "a": "I adore watching the lion dance at the festival"}},6:{"1": {"p": "I", "t": "Mai's parents are always in a hurry in the morning.", "a": "True"}, "2": {"p": "I", "t": "The street food stall serves phở from seven o'clock.", "a": "False"}, "3": {"p": "I", "t": "Mai's family has dinner together at home.", "a": "True"}, "4": {"p": "I", "t": "At weekends, Mai's family goes to the cinema.", "a": "False"}, "5": {"p": "II", "t": "Which word has the underlined part pronounced differently from that of the others? A. bring  B. bread  C. price  D. brother", "a": "C. price"}, "6": {"p": "II", "t": "Which word has a different stress pattern from that of the others? A. lifestyle  B. habit  C. maintain  D. greeting", "a": "C. maintain"}, "7": {"p": "II", "t": "Rice is the _______ food of many Asian countries.", "a": "A. staple"}, "8": {"p": "II", "t": "Sorry, I can't stop now. I'm in a _______.", "a": "A. hurry"}, "9": {"p": "II", "t": "Social media has a big _______ on young people's lifestyles.", "a": "A. impact"}, "10": {"p": "II", "t": "In the future, more people _______ from home.", "a": "B. will work"}, "11": {"p": "II", "t": "If it _______ tomorrow, we will stay at home.", "a": "A. rains"}, "12": {"p": "II", "t": "If you eat too much street food, you _______ fat.", "a": "B. will get"}, "13": {"p": "II", "t": "A: “I think online learning will replace schools.” – B: “_______ Students need to meet their friends.”", "a": "A. I don't think so."}, "14": {"p": "II", "t": "A: “In Japan, people bow when they greet each other.” – B: “_______”", "a": "A. Really? That's interesting."}, "15": {"p": "III", "t": "When can you NOT visit the market?", "a": "B. On Monday"}, "16": {"p": "III", "t": "What should students do in the online class?", "a": "C. Turn on the camera and mute the microphone when not speaking."}, "17": {"p": "IV", "t": "The Mông people live in the mountains of southern Viet Nam.", "a": "False"}, "18": {"p": "IV", "t": "Corn is the staple food of the Mông.", "a": "True"}, "19": {"p": "IV", "t": "Mông women make embroidered skirts and bags.", "a": "True"}, "20": {"p": "IV", "t": "Young Mông people never use the Internet.", "a": "False"}, "21": {"p": "IV", "t": "Why do people go to the market every week?", "a": "B. To buy, sell things and meet friends"}, "22": {"p": "IV", "t": "What is the passage mainly about?", "a": "A. The lifestyle of the Mông people"}, "23": {"p": "V", "t": "Chỗ trống (23) trong đoạn văn", "a": "A. online"}, "24": {"p": "V", "t": "Chỗ trống (24) trong đoạn văn", "a": "A. interaction"}, "25": {"p": "V", "t": "Chỗ trống (25) trong đoạn văn", "a": "A. spend"}, "26": {"p": "V", "t": "Chỗ trống (26) trong đoạn văn", "a": "A. maintain"}, "27": {"p": "V", "t": "Chỗ trống (27) trong đoạn văn", "a": "A. food"}, "28": {"p": "V", "t": "Chỗ trống (28) trong đoạn văn", "a": "A. will"}, "29": {"p": "VI", "t": "There is less face-to-face _______ between people now. (interact)", "a": "interaction"}, "30": {"p": "VI", "t": "Teenagers want to be more _______ from their parents. (depend)", "a": "independent"}, "31": {"p": "VI", "t": "Living in an igloo was an _______ experience. (forget)", "a": "unforgettable"}, "32": {"p": "VI", "t": "In Viet Nam, a handshake is a common _______. (greet)", "a": "greeting"}, "33": {"p": "VI", "t": "People in big cities have a very _______ lifestyle. (stress)", "a": "stressful"}, "34": {"p": "VI", "t": "Online learning is very _______ for students in remote areas. (use)", "a": "useful"}, "35": {"p": "VII", "t": "Tom usually reads books before bed. → Tom is _______ reading books before bed.", "a": "in the habit of"}, "36": {"p": "VII", "t": "Lan has started to exercise every morning. → Lan has _______ exercising every morning.", "a": "got into the habit of"}, "37": {"p": "VIII", "t": "Don't stay up late, or you will feel tired. (begin with “If”)", "a": "If you stay up late, you will feel tired"}, "38": {"p": "VIII", "t": "Maybe Nam passes the test. His parents will be happy. (begin with “If”)", "a": "If Nam passes the test, his parents will be happy"}, "39": {"p": "VIII", "t": "Perhaps it snows. Then we will build an igloo. (begin with “If”)", "a": "If it snows, we will build an igloo"}, "40": {"p": "VIII", "t": "Mai usually gets up early. (use “in the habit”)", "a": "Mai is in the habit of getting up early"}},1:{"1": {"p": "I", "t": "Đức doesn't have much free time on weekdays.", "a": "True"}, "2": {"p": "I", "t": "Đức plays badminton with his brother at weekends.", "a": "False"}, "3": {"p": "I", "t": "Đức's favourite place is the school library.", "a": "True"}, "4": {"p": "I", "t": "Đức's best friend moved to Hà Nội last year.", "a": "False"}, "5": {"p": "II", "t": "Which word has the underlined part pronounced differently from that of the others? A. food  B. book  C. moon  D. school", "a": "B. book"}, "6": {"p": "II", "t": "Which word has a different stress pattern from that of the others? A. leisure  B. puzzle  C. detest  D. muscle", "a": "C. detest"}, "7": {"p": "II", "t": "Mai is crazy _______ making origami.", "a": "A. about"}, "8": {"p": "II", "t": "I jog every morning to stay in _______.", "a": "A. shape"}, "9": {"p": "II", "t": "Riding a bike helps you improve your _______.", "a": "A. balance"}, "10": {"p": "II", "t": "Do you fancy _______ out for pizza tonight?", "a": "B. going"}, "11": {"p": "II", "t": "My brother is keen _______ playing chess.", "a": "C. on"}, "12": {"p": "II", "t": "I'd like _______ a new DIY kit for my birthday.", "a": "C. to get"}, "13": {"p": "II", "t": "A: “What do you like doing in your free time?” – B: “_______”", "a": "A. I like doing puzzles."}, "14": {"p": "II", "t": "A: “Would you like to go snowboarding with us?” – B: “_______”", "a": "B. Sorry, I can't. I'm busy."}, "15": {"p": "III", "t": "What does the sign say?", "a": "B. You must not eat or drink, and you should be quiet."}, "16": {"p": "III", "t": "What does the notice tell members to do?", "a": "C. Bring their own tools."}, "17": {"p": "IV", "t": "The club meets every Friday morning.", "a": "False"}, "18": {"p": "IV", "t": "Mr Long is a professional photographer.", "a": "True"}, "19": {"p": "IV", "t": "The members went to a flower village last month.", "a": "True"}, "20": {"p": "IV", "t": "Nobody came to the exhibition.", "a": "False"}, "21": {"p": "IV", "t": "What has Hà become since joining the club?", "a": "B. More patient and creative"}, "22": {"p": "IV", "t": "What is the passage mainly about?", "a": "C. Hà's photography club"}, "23": {"p": "V", "t": "Chỗ trống (23) trong đoạn văn", "a": "A. about"}, "24": {"p": "V", "t": "Chỗ trống (24) trong đoạn văn", "a": "A. shape"}, "25": {"p": "V", "t": "Chỗ trống (25) trong đoạn văn", "a": "A. puzzles"}, "26": {"p": "V", "t": "Chỗ trống (26) trong đoạn văn", "a": "B. message"}, "27": {"p": "V", "t": "Chỗ trống (27) trong đoạn văn", "a": "B. outdoors"}, "28": {"p": "V", "t": "Chỗ trống (28) trong đoạn văn", "a": "A. body"}, "29": {"p": "VI", "t": "She is very _______ at making origami. (skill)", "a": "skilful"}, "30": {"p": "VI", "t": "Doing puzzles is a _______ activity. (relax)", "a": "relaxing"}, "31": {"p": "VI", "t": "Cycling with my dad is very _______. (enjoy)", "a": "enjoyable"}, "32": {"p": "VI", "t": "Snowboarding can be _______ if you don't wear a helmet. (danger)", "a": "dangerous"}, "33": {"p": "VI", "t": "He is _______ in learning how to make models. (interest)", "a": "interested"}, "34": {"p": "VI", "t": "We should do more _______ activities. (outdoors)", "a": "outdoor"}, "35": {"p": "VII", "t": "My sister really enjoys taking photos. She is _______ photos.", "a": "keen on taking"}, "36": {"p": "VII", "t": "Nam really wants to join the DIY club. He is _______ the DIY club.", "a": "keen to join"}, "37": {"p": "VIII", "t": "I enjoy reading comics in my free time. (use “fond”)", "a": "I am fond of reading comics in my free time"}, "38": {"p": "VIII", "t": "My brother likes playing football more than playing basketball. (use “prefers”)", "a": "My brother prefers playing football to playing basketball"}, "39": {"p": "VIII", "t": "Would you like to go to the cinema tonight? (use “fancy”)", "a": "Do you fancy going to the cinema tonight?"}, "40": {"p": "VIII", "t": "Lan hates doing housework. (use “detests”)", "a": "Lan detests doing housework"}},2:{"1": {"p": "I", "t": "Minh helps his parents on the farm every weekend.", "a": "True"}, "2": {"p": "I", "t": "Minh feeds the cows on Saturday mornings.", "a": "False"}, "3": {"p": "I", "t": "They take the vegetables to the market by motorbike.", "a": "False"}, "4": {"p": "I", "t": "There is no cinema in Minh's village.", "a": "True"}, "5": {"p": "II", "t": "Which word has the underlined part pronounced differently from that of the others? A. village  B. cottage  C. lake  D. message", "a": "C. lake"}, "6": {"p": "II", "t": "Which word has a different stress pattern from that of the others? A. cultivate  B. harvest  C. unload  D. orchard", "a": "C. unload"}, "7": {"p": "II", "t": "Farmers use a _______ to cut and thresh rice.", "a": "A. combine harvester"}, "8": {"p": "II", "t": "In the morning, my aunt _______ the cows.", "a": "A. milks"}, "9": {"p": "II", "t": "The people in my village are very _______. They always welcome visitors.", "a": "A. hospitable"}, "10": {"p": "II", "t": "Life in the countryside moves _______ than life in the city.", "a": "A. more slowly"}, "11": {"p": "II", "t": "My brother can swim _______ than me.", "a": "B. better"}, "12": {"p": "II", "t": "We arrived at the farm _______ than our cousins.", "a": "B. earlier"}, "13": {"p": "II", "t": "A: “Your village is so beautiful!” – B: “_______”", "a": "B. Thanks. I'm glad you like it."}, "14": {"p": "II", "t": "A: “Would you like to visit my grandparents' farm?” – B: “_______”", "a": "C. I'd love to. Thanks."}, "15": {"p": "III", "t": "What does the notice tell us?", "a": "B. You can buy fresh milk in the morning."}, "16": {"p": "III", "t": "What does the sign mean?", "a": "C. You mustn't swim here."}, "17": {"p": "IV", "t": "Farm holidays are becoming less popular.", "a": "False"}, "18": {"p": "IV", "t": "Children can ride a buffalo on the farm.", "a": "True"}, "19": {"p": "IV", "t": "Farmers earn more money from visitors.", "a": "True"}, "20": {"p": "IV", "t": "Everyone thinks tourists are good for the countryside.", "a": "False"}, "21": {"p": "IV", "t": "According to parents, what do children learn after the trip?", "a": "B. To work harder and eat more healthily"}, "22": {"p": "IV", "t": "What should farm owners do?", "a": "C. Keep the number of visitors small"}, "23": {"p": "V", "t": "Chỗ trống (23) trong đoạn văn", "a": "A. paddy"}, "24": {"p": "V", "t": "Chỗ trống (24) trong đoạn văn", "a": "B. orchard"}, "25": {"p": "V", "t": "Chỗ trống (25) trong đoạn văn", "a": "A. herds"}, "26": {"p": "V", "t": "Chỗ trống (26) trong đoạn văn", "a": "C. feeds"}, "27": {"p": "V", "t": "Chỗ trống (27) trong đoạn văn", "a": "B. harder"}, "28": {"p": "V", "t": "Chỗ trống (28) trong đoạn văn", "a": "D. hospitable"}, "29": {"p": "VI", "t": "Life in the countryside is very _______. (peace)", "a": "peaceful"}, "30": {"p": "VI", "t": "The villagers welcomed us _______. (warm)", "a": "warmly"}, "31": {"p": "VI", "t": "The scenery in the mountains is _______. (beauty)", "a": "beautiful"}, "32": {"p": "VI", "t": "Many young people move to cities to find _______. (employ)", "a": "employment"}, "33": {"p": "VI", "t": "Farmers _______ rice and vegetables. (cultivation)", "a": "cultivate"}, "34": {"p": "VI", "t": "City life is more _______ than country life. (stress)", "a": "stressful"}, "35": {"p": "VII", "t": "My job is to give food to the ducks. → My job is to _______.", "a": "feed the ducks"}, "36": {"p": "VII", "t": "Cows mostly eat grass. → Cows mostly _______ grass.", "a": "feed on"}, "37": {"p": "VIII", "t": "Nam runs faster than Huy. (use “more slowly”)", "a": "Huy runs more slowly than Nam"}, "38": {"p": "VIII", "t": "My sister is a better singer than me. (use the verb “sing”)", "a": "My sister sings better than me"}, "39": {"p": "VIII", "t": "People in the city don't live as peacefully as people in the countryside. (use “more peacefully”)", "a": "People in the countryside live more peacefully than people in the city"}, "40": {"p": "VIII", "t": "Mai got up earlier than Lan. (use “later”)", "a": "Lan got up later than Mai"}},3:{"1": {"p": "I", "t": "Trang is in Grade 8.", "a": "True"}, "2": {"p": "I", "t": "Trang's parents want her to get high marks in maths and science.", "a": "False"}, "3": {"p": "I", "t": "Trang goes to the drama club every Wednesday afternoon.", "a": "True"}, "4": {"p": "I", "t": "Trang talks to her mother when she has problems.", "a": "False"}, "5": {"p": "II", "t": "Which word has the underlined part pronounced differently from that of the others? A. noisy  B. boy  C. tour  D. choice", "a": "C. tour"}, "6": {"p": "II", "t": "Which word has a different stress pattern from that of the others? A. forum  B. pressure  C. mature  D. session", "a": "C. mature"}, "7": {"p": "II", "t": "You need to _______ the website with your account first.", "a": "A. log on to"}, "8": {"p": "II", "t": "Teens often feel _______ pressure to follow their friends.", "a": "A. peer"}, "9": {"p": "II", "t": "I can't _______ on my homework when it's noisy.", "a": "A. concentrate"}, "10": {"p": "II", "t": "I was tired, _______ I went to bed early.", "a": "C. so"}, "11": {"p": "II", "t": "He studied hard; _______, he failed the test.", "a": "B. however"}, "12": {"p": "II", "t": "Turn off your notifications; _______, you'll get distracted.", "a": "A. otherwise"}, "13": {"p": "II", "t": "A: “I feel so stressed about the midterm test.” – B: “_______” A. Congratulations!  B. Don't worry. Just do your best.  C. That's a good idea.  D. You're welcome.", "a": "B. Don't worry. Just do your best."}, "14": {"p": "II", "t": "A: “Why don't we join the science club?” – B: “_______”", "a": "B. That sounds great!"}, "15": {"p": "III", "t": "What does the notice say?", "a": "B. Students must be kind and not bully others."}, "16": {"p": "III", "t": "What does the sign mean?", "a": "C. There is a test, so keep quiet and turn off phones."}, "17": {"p": "IV", "t": "Social media helps teens connect with friends.", "a": "True"}, "18": {"p": "IV", "t": "Some students use online forums to get help with homework.", "a": "True"}, "19": {"p": "IV", "t": "All teens get enough sleep.", "a": "False"}, "20": {"p": "IV", "t": "Experts say teens should use screens for four hours a day.", "a": "False"}, "21": {"p": "IV", "t": "What should teens do if someone bullies them?", "a": "B. Tell an adult"}, "22": {"p": "IV", "t": "What is the second paragraph mainly about?", "a": "B. The disadvantages of social media and some advice"}, "23": {"p": "V", "t": "Chỗ trống (23) trong đoạn văn", "a": "A. pressure"}, "24": {"p": "V", "t": "Chỗ trống (24) trong đoạn văn", "a": "B. expectations"}, "25": {"p": "V", "t": "Chỗ trống (25) trong đoạn văn", "a": "C. so"}, "26": {"p": "V", "t": "Chỗ trống (26) trong đoạn văn", "a": "A. notifications"}, "27": {"p": "V", "t": "Chỗ trống (27) trong đoạn văn", "a": "B. focused"}, "28": {"p": "V", "t": "Chỗ trống (28) trong đoạn văn", "a": "C. otherwise"}, "29": {"p": "VI", "t": "Exam weeks are very _______ for students. (stress)", "a": "stressful"}, "30": {"p": "VI", "t": "The school trip was really _______. (enjoy)", "a": "enjoyable"}, "31": {"p": "VI", "t": "My parents have high _______ of me. (expect)", "a": "expectations"}, "32": {"p": "VI", "t": "_______ is a serious problem in many schools. (bully)", "a": "bullying"}, "33": {"p": "VI", "t": "Lan is very _______ for her age. (maturity)", "a": "mature"}, "34": {"p": "VI", "t": "I can't keep my _______ when my phone keeps ringing. (concentrate)", "a": "concentration"}, "35": {"p": "VII", "t": "Students feel forced to get good marks. → There is a lot of pressure _______ students to get good marks.", "a": "on"}, "36": {"p": "VII", "t": "Her parents make her worry a lot about her grades. → She is _______ from her parents.", "a": "under pressure"}, "37": {"p": "VIII", "t": "I was tired. I stayed up late to finish my project. (use “but”)", "a": "I was tired, but I stayed up late to finish my project"}, "38": {"p": "VIII", "t": "It was raining hard. We stayed at home. (use “so”)", "a": "It was raining hard, so we stayed at home"}, "39": {"p": "VIII", "t": "You should turn off your phone. You can't concentrate. (use “otherwise”)", "a": "You should turn off your phone; otherwise, you can't concentrate"}, "40": {"p": "VIII", "t": "Nam is good at maths. He doesn't like it. (use “however”)", "a": "Nam is good at maths; however, he doesn't like it"}},4:{"1": {"p": "I", "t": "Hoa belongs to the Mường ethnic group.", "a": "True"}, "2": {"p": "I", "t": "Lan visited Hoa's village last winter.", "a": "False"}, "3": {"p": "I", "t": "Hoa and Lan helped Hoa's grandmother feed the animals.", "a": "True"}, "4": {"p": "I", "t": "Lan bought a scarf at the supermarket.", "a": "False"}, "5": {"p": "II", "t": "Which word has the underlined part pronounced differently from that of the others? A. culture  B. cinema  C. costume  D. crop", "a": "B. cinema"}, "6": {"p": "II", "t": "Which word has a different stress pattern from that of the others? A. ethnic  B. costume  C. machine  D. harvest", "a": "C. machine"}, "7": {"p": "II", "t": "The Ba Na people often gather in the _______ house for village meetings and festivals.", "a": "A. communal"}, "8": {"p": "II", "t": "On the mountain slopes, farmers grow rice on _______ fields.", "a": "B. terraced"}, "9": {"p": "II", "t": "Many ethnic families in the highlands _______ cattle and goats for a living.", "a": "B. raise"}, "10": {"p": "II", "t": "How _______ rice do the Thái people grow each year?", "a": "B. much"}, "11": {"p": "II", "t": "There aren't _______ tourists in the village in the rainy season.", "a": "C. any"}, "12": {"p": "II", "t": "_______ do the Ê Đê celebrate their harvest festival? – In March.", "a": "B. When"}, "13": {"p": "II", "t": "Mai: “Would you like to visit my village this summer?” – Lan: “_______”", "a": "A. Yes, I'd love to."}, "14": {"p": "II", "t": "A: “Thank you for showing me around your village.” – B: “_______”", "a": "B. You're welcome."}, "15": {"p": "III", "t": "What does the sign mean?", "a": "A. You must take off your shoes before going in."}, "16": {"p": "III", "t": "What does the notice tell us?", "a": "B. The gong performance is free on Saturday evening."}, "17": {"p": "IV", "t": "The Ê Đê live in the Central Highlands of Viet Nam.", "a": "True"}, "18": {"p": "IV", "t": "Only one generation of a family lives in a long house.", "a": "False"}, "19": {"p": "IV", "t": "In an Ê Đê family, the children take their father's family name.", "a": "False"}, "20": {"p": "IV", "t": "The Ê Đê play gongs at their festivals.", "a": "True"}, "21": {"p": "IV", "t": "What is a long house?", "a": "B. A kind of stilt house"}, "22": {"p": "IV", "t": "Which of the following is NOT mentioned about the Ê Đê?", "a": "D. Terraced fields"}, "23": {"p": "V", "t": "Chỗ trống (23) trong đoạn văn", "a": "A. traditions"}, "24": {"p": "V", "t": "Chỗ trống (24) trong đoạn văn", "a": "A. costumes"}, "25": {"p": "V", "t": "Chỗ trống (25) trong đoạn văn", "a": "A. posts"}, "26": {"p": "V", "t": "Chỗ trống (26) trong đoạn văn", "a": "A. gather"}, "27": {"p": "V", "t": "Chỗ trống (27) trong đoạn văn", "a": "A. highlands"}, "28": {"p": "V", "t": "Chỗ trống (28) trong đoạn văn", "a": "A. harvest"}, "29": {"p": "VI", "t": "The Thái women wear _______ costumes at festivals. (tradition)", "a": "traditional"}, "30": {"p": "VI", "t": "Viet Nam is famous for its _______ diversity. (culture)", "a": "cultural"}, "31": {"p": "VI", "t": "The Ê Đê hold a lot of _______ festivals every year. (colour)", "a": "colourful"}, "32": {"p": "VI", "t": "The _______ of Hà Giang's terraced fields attracts many tourists. (beautiful)", "a": "beauty"}, "33": {"p": "VI", "t": "A stilt house usually stands on strong _______ posts. (wood)", "a": "wooden"}, "34": {"p": "VI", "t": "The Kinh people make up the _______ of the population in Viet Nam. (major)", "a": "majority"}, "35": {"p": "VII", "t": "The villagers held a gong festival to _______ for the new school.", "a": "raise money"}, "36": {"p": "VII", "t": "If you know the answer, please _______ .", "a": "raise your hand"}, "37": {"p": "VIII", "t": "Viet Nam has 54 ethnic groups.", "a": "There are 54 ethnic groups in Viet Nam."}, "38": {"p": "VIII", "t": "The Ê Đê live in the Central Highlands.", "a": "Where do the Ê Đê live?"}, "39": {"p": "VIII", "t": "No other ethnic minority in Viet Nam is larger than the Tày.", "a": "The Tày are the largest ethnic minority in Viet Nam."}, "40": {"p": "VIII", "t": "I enjoy learning about the cultures of ethnic groups.", "a": "I am interested in learning about the cultures of ethnic groups."}}};
+let QT=QTS[4];
+const PARTS = ["I","II","III","IV","V","VI","VII","VIII"];
+const PART_NAME = {I:"Nghe T/F",II:"Ngữ âm – TV – NP",III:"Biển báo",IV:"Đọc hiểu T/F + MCQ",V:"Điền đoạn văn",VI:"Word form",VII:"Từ điển",VIII:"Viết lại câu"};
+const PART_N = {};function setQT(u){QT=QTS[u]||QTS[4];PARTS.forEach(p=>PART_N[p]=0);Object.values(QT).forEach(q=>PART_N[q.p]++)}setQT(4);
+const SKILLS = [
+  {k:"listening", label:"Nghe", find:/^nghe|nghe$|listening/i},
+  {k:"lang", label:"Ngữ âm – Từ vựng – Ngữ pháp", short:"TV – NP", find:/ngữ âm|từ vựng|ngữ pháp|ngu am|tu vung/i},
+  {k:"reading", label:"Đọc hiểu", find:/đọc|doc hieu|reading/i},
+  {k:"writing", label:"Viết", find:/viết|writing/i}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const fmt=x=>x==null?"–":(Math.round(x*100)/100).toString().replace(".",",");
+
+/* ---- Đọc dữ liệu dán vào ---- */
+function parseTable(text){
+  text=text.replace(/\r/g,"").trim();if(!text)return [];
+  const lines=text.split("\n");
+  if(lines[0].includes("\t"))return lines.map(l=>l.split("\t"));
+  const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===","){row.push(cur);cur=""}else if(c==="\n"){row.push(cur);rows.push(row);row=[];cur=""}else cur+=c}
+  row.push(cur);rows.push(row);return rows;
+}
+const frac=v=>{const m=String(v||"").match(/(\d+)\s*\/\s*(\d+)/);return m&&+m[2]>0?{r:+m[1],t:+m[2]}:null};
+const num=v=>{const m=String(v||"").replace(",",".").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):null};
+function build(text){
+  const rows=parseTable(text).filter(r=>r.some(c=>c.trim()));
+  if(rows.length<2)throw new Error("Chưa có đủ dữ liệu. Nhớ chép cả dòng tiêu đề và ít nhất một dòng câu trả lời.");
+  const H=rows[0].map(h=>h.trim());
+  const idx=re=>H.findIndex(h=>re.test(h));
+  const col={time:idx(/dấu thời gian|timestamp|thời gian/i),name:idx(/tên/i),cls:idx(/^lớp|lop|class/i),total:idx(/tổng|tong|total/i),detail:idx(/chi tiết|câu sai|detail/i)};
+  SKILLS.forEach(s=>col[s.k]=H.findIndex((h,i)=>s.find.test(h)&&i!==col.detail&&i!==col.total));
+  const miss=[["Họ và tên",col.name],["Lớp",col.cls],["Điểm tổng",col.total],...SKILLS.map(s=>[s.label,col[s.k]])].filter(x=>x[1]<0).map(x=>x[0]);
+  if(miss.length)throw new Error("Không tìm thấy cột: "+miss.join(", ")+". Cô kiểm tra lại dòng tiêu đề nhé.");
+  return rows.slice(1).map((r,i)=>{
+    const g=c=>c>=0?(r[c]||"").trim():"";
+    const det=g(col.detail);
+    const o={order:i,time:g(col.time),name:g(col.name).replace(/\s+/g," "),cls:g(col.cls).toUpperCase().replace(/\s+/g,""),total:num(g(col.total)),
+      unit:(m=>m?+m[1]:4)(det.match(/Unit:\s*(\d+)/i)),wrong:/không sai/i.test(det)?[]:((det.match(/Sai:([^|]*)/i)||[,""])[1].match(/\d+/g)||[]).map(Number).filter(n=>n>=1&&n<=40),
+      prac:((det.match(/Bổ trợ:([^|]*)/i)||[,""])[1]).trim(),path:(m=>m?+m[1]:null)(det.match(/Lộ trình:\s*(\d)\s*\/\s*6/i)),
+      errs:parseErrs(det),steps:parseSteps(det),day:(g(col.time).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/)||[]).slice(1).join("/")};
+    SKILLS.forEach(s=>o[s.k]=frac(g(col[s.k])));
+    o.hasDetail=!!det;
+    return o;
+  }).filter(o=>o.name&&o.total!=null);
+}
+
+function parseErrs(det){const o={};const m=det.match(/Lỗi:([^|]*)/i);if(!m)return o;m[1].split(",").forEach(x=>{const r=x.trim().match(/^(\S+(?:\s\S+)*?)\s+(\d+)\/(\d+)$/);if(r)o[r[1]]={w:+r[2],t:+r[3]}});return o}
+function parseSteps(det){const o={};const m=det.match(/Bước:([^|]*)/i);if(!m)return o;m[1].split(",").forEach(x=>{const r=x.trim().match(/^(\w+)\s+(\d+)([HFC]*)$/);if(r)o[r[1]]={att:+r[2],H:r[3].includes("H"),F:r[3].includes("F"),C:r[3].includes("C")}});return o}
+const TAGS={"g:yn":"Câu hỏi Yes/No","g:wh":"Từ để hỏi Wh-","g:cnt":"Much/many, a few/a little","g:sa":"Some / any","g:art":"A / an","p:k":"Âm /k/","p:g":"Âm /g/","p:stress":"Trọng âm","r:detail":"Đọc tìm chi tiết","r:main":"Đọc tìm ý chính","r:ref":"Từ quy chiếu","r:sign":"Biển báo","r:cloze":"Điền đoạn văn","l:detail":"Nghe chi tiết","c:comm":"Giao tiếp","w:form":"Word form","w:dict":"Dùng từ điển","w:rewrite":"Viết lại câu"};
+Object.assign(TAGS,{"g:yn": "Câu hỏi Yes/No (Do/Does, Is/Are)", "g:wh": "Từ để hỏi Wh-", "g:cnt": "Much/many, a few/a little", "g:sa": "Some / any", "g:art": "A / an", "p:k": "Âm /k/", "p:g": "Âm /g/", "p:stress": "Trọng âm", "r:detail": "Đọc tìm thông tin chi tiết", "r:main": "Đọc tìm ý chính", "r:ref": "Từ quy chiếu (it, they…)", "r:sign": "Biển báo – thông báo", "r:cloze": "Điền từ vào đoạn văn", "l:detail": "Nghe thông tin chi tiết", "c:comm": "Giao tiếp – đáp lời", "w:form": "Word form (dạng từ)", "w:dict": "Dùng mục từ điển", "w:rewrite": "Viết lại câu", "g:a": "Mạo từ a / an", "g:the": "Mạo từ the", "g:zero": "Không dùng mạo từ (Ø)", "p:n": "Âm /n/", "p:ng": "Âm /ŋ/", "g:will": "Tương lai đơn will / won't", "g:if1": "Câu điều kiện loại 1", "g:ifcl": "Mệnh đề If dùng hiện tại đơn", "p:br": "Âm /br/", "p:pr": "Âm /pr/"});
+const tagLabel=t=>t.startsWith("v:")?"Từ vựng: "+t.slice(2):(TAGS[t]||t);
+const STEPNAME={vocab:"Từ vựng",pron:"Phát âm",gram:"Ngữ pháp",read:"Đọc hiểu",listen:"Nghe hiểu"};
+/* ---- Trạng thái ---- */
+let unit=4,ALL=[],mode="last",cls="__all",sortBy={k:"name",dir:1},isDemo=false;
+const pct=f=>f?Math.round(f.r/f.t*100):null;
+const lvl=p=>p==null?"n":p>=80?"g":p>=50?"w":"b";
+const LV={g:["✓","Tốt"],w:["~","Khá"],b:["!","Cần hỗ trợ"],n:["","Chưa có"]};
+function students(){
+  const map=new Map(),hist={};
+  ALL.filter(r=>r.unit===unit&&(cls==="__all"||r.cls===cls)).forEach(r=>{
+    const key=r.name.toLowerCase()+"|"+r.cls;(hist[key]=hist[key]||[]).push(r.total);const prev=map.get(key);const n=(prev?prev.n:0)+1;
+    if(!prev||mode==="last"||r.total>=prev.total)map.set(key,{...r,n});else prev.n=n;
+  });
+  return [...map.values()].map(s=>{
+    SKILLS.forEach(k=>s["p_"+k.k]=pct(s[k.k]));
+    const done=SKILLS.filter(k=>s["p_"+k.k]!=null);
+    const weakest=done.slice().sort((a,b)=>s["p_"+a.k]-s["p_"+b.k])[0];
+    s.weak=weakest&&s["p_"+weakest.k]<80?weakest:null;
+    s.help=done.some(k=>s["p_"+k.k]<50);
+    const hs=hist[s.name.toLowerCase()+"|"+s.cls];s.prog=hs.length>1?hs[hs.length-1]-hs[0]:null;
+    s.att=Object.values(s.steps||{}).reduce((a,x)=>a+x.att,0);s.assist=Object.entries(s.steps||{}).filter(([k,x])=>x.H).map(([k])=>k);
+    return s;
+  });
+}
+
+/* ---- Vẽ ---- */
+const tip=$("#tip");
+function hover(el,text){el.addEventListener("mousemove",e=>{tip.innerHTML=text;tip.classList.add("show");tip.style.left=Math.min(e.clientX+14,innerWidth-270)+"px";tip.style.top=(e.clientY+14)+"px"});el.addEventListener("mouseleave",()=>tip.classList.remove("show"))}
+function barRow(label,p,txt,tipHtml,mark){
+  const d=document.createElement("div");d.className="bar";
+  d.innerHTML=`<div class="nm">${label}</div><div class="tr"><i style="width:${p||0}%"></i>${mark?'<span class="mark" style="left:80%"></span>':""}</div><div class="pc">${txt}</div>`;
+  hover(d,tipHtml);return d;
+}
+function render(){
+  setQT(unit);{const us=[...new Set(ALL.map(r=>r.unit))].sort();if(ALL.length&&!us.includes(unit))unit=us[0];setQT(unit);$("#fUnit").innerHTML=Object.keys(QTS).map(Number).sort((a,b)=>a-b).map(u=>`<option value="${u}" ${u===unit?"selected":""}>Unit ${u}${ALL.length?" ("+ALL.filter(r=>r.unit===u).length+" lượt)":""}</option>`).join("")}
+  const S=students();
+  $("#dash").classList.toggle("on",ALL.length>0);
+  if(!ALL.length)return;
+  const classes=[...new Set(ALL.filter(r=>r.unit===unit).map(r=>r.cls))].sort();
+  $("#fClass").innerHTML=`<option value="__all">Tất cả (${classes.length} lớp)</option>`+classes.map(c=>`<option ${c===cls?"selected":""}>${esc(c)}</option>`).join("");
+  $("#fClass").value=cls;
+  // KPIs
+  $("#kN").textContent=S.length;
+  $("#kSub").textContent=ALL.filter(r=>r.unit===unit&&(cls==="__all"||r.cls===cls)).length+" lượt nộp";
+  const avgT=S.length?S.reduce((a,s)=>a+s.total,0)/S.length:null;
+  $("#kAvg").innerHTML=fmt(avgT)+"<small> / 10</small>";
+  $("#kAvgSub").textContent=S.length?`Cao nhất ${fmt(Math.max(...S.map(s=>s.total)))} · Thấp nhất ${fmt(Math.min(...S.map(s=>s.total)))}`:"";
+  const avgs=SKILLS.map(k=>{const v=S.map(s=>s["p_"+k.k]).filter(x=>x!=null);return {k,avg:v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null,n:v.length}});
+  const w=avgs.filter(a=>a.avg!=null).sort((a,b)=>a.avg-b.avg)[0];
+  $("#kWeak").textContent=w?w.k.label:"–";$("#kWeakSub").textContent=w?"Trung bình "+w.avg+"%":"";
+  $("#kHelp").innerHTML=S.filter(s=>s.help||s.assist.length).length+`<small> / ${S.length}</small>`;
+  // skill bars
+  const B=$("#bars");B.innerHTML="";
+  avgs.forEach(a=>B.appendChild(barRow(a.k.short||a.k.label,a.avg,a.avg==null?"–":a.avg+"%",`<b>${a.k.label}</b><br>Trung bình ${a.avg==null?"–":a.avg+"%"} · ${a.n} em`,true)));
+  // score bands
+  const bands=[["Giỏi (8 – 10)",s=>s.total>=8],["Khá (6,5 – 7,75)",s=>s.total>=6.5&&s.total<8],["Trung bình (5 – 6,25)",s=>s.total>=5&&s.total<6.5],["Yếu (dưới 5)",s=>s.total<5]];
+  const BD=$("#bands");BD.innerHTML="";
+  bands.forEach(([l,f])=>{const c=S.filter(f).length,p=S.length?Math.round(c/S.length*100):0;
+    BD.appendChild(barRow(l,p,c+" em",`<b>${l}</b><br>${c} học sinh (${p}%)`,false))});
+  // parts
+  const withD=S.filter(s=>s.hasDetail);
+  const PB=$("#parts");PB.innerHTML="";
+  PARTS.forEach(pt=>{
+    const tot=PART_N[pt]*withD.length,wr=withD.reduce((a,s)=>a+s.wrong.filter(n=>QT[n].p===pt).length,0);
+    const p=tot?Math.round((tot-wr)/tot*100):null;
+    PB.appendChild(barRow(`<span class="ptag">${pt}</span> ${PART_NAME[pt]}`,p,p==null?"–":p+"%",`<b>Phần ${pt} · ${PART_NAME[pt]}</b><br>${PART_N[pt]} câu · đúng ${p==null?"–":p+"%"}`,true))});
+  // groups
+  const G=$("#groups");G.innerHTML="";
+  SKILLS.forEach(k=>{
+    const low=S.filter(s=>s["p_"+k.k]!=null&&s["p_"+k.k]<50).sort((a,b)=>a["p_"+k.k]-b["p_"+k.k]);
+    const g=document.createElement("div");g.className="grp";
+    g.innerHTML=`<h3>${k.label}</h3><div class="cnt">${low.length} em dưới 50%</div>`+
+      (low.length?`<ul>${low.map(s=>`<li>${esc(s.name)} <span class="att">${cls==="__all"?esc(s.cls)+" · ":""}${s[k.k].r}/${s[k.k].t}</span></li>`).join("")}</ul>`:`<div class="none">Không có em nào 🎉</div>`);
+    G.appendChild(g)});
+  // table
+  const cols=[{k:"name",l:"Họ và tên"},{k:"cls",l:"Lớp"},{k:"total",l:"Điểm",num:1},...SKILLS.map(s=>({k:"p_"+s.k,l:s.short||s.label,num:1})),{k:"path",l:"Lộ trình",num:1},{k:"att",l:"Làm lại",num:1},{k:"prog",l:"Tiến bộ",num:1},{k:"weak",l:"Yếu nhất"},{k:"prac",l:"Luyện bổ trợ"},{k:"n",l:"Lần nộp",num:1}];
+  const val=(s,k)=>k==="weak"?(s.weak?s.weak.label:"~"):s[k];
+  S.sort((a,b)=>{const x=val(a,sortBy.k),y=val(b,sortBy.k);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="number"?x-y:String(x).localeCompare(String(y),"vi"))*sortBy.dir});
+  const cell=(f,p)=>{const l=lvl(p);return `<span class="cell ${l}" title="${LV[l][1]}">${p==null?"–":`<span class="ic">${LV[l][0]}</span>${f.r}/${f.t}`}</span>`};
+  $("#tbl").innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c.num?"num":""}" data-k="${c.k}">${c.l} <span class="ar">${sortBy.k===c.k?(sortBy.dir>0?"▲":"▼"):""}</span></th>`).join("")}</tr></thead><tbody>`+
+    S.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.cls)}</td><td class="num"><b style="font-size:1rem">${fmt(s.total)}</b></td>${SKILLS.map(k=>`<td class="num">${cell(s[k.k],s["p_"+k.k])}</td>`).join("")}<td class="num att">${s.path==null?"–":`<b style="color:var(--ink)">${s.path}</b>/6`}</td><td class="num att">${s.att?`<b style="color:var(--ink)">${s.att}</b>`:"–"}${s.assist.length?` <span class="pchip w" title="Mở bước có hỗ trợ: ${s.assist.map(k=>STEPNAME[k]).join(", ")}">🤝</span>`:""}</td><td class="num">${s.prog==null?'<span class="att">–</span>':`<b style="color:${s.prog>0?"var(--good)":s.prog<0?"var(--bad)":"var(--muted)"}">${s.prog>0?"+":""}${fmt(s.prog)}</b>`}</td><td class="weak">${s.weak?esc(s.weak.label):'<span class="att">—</span>'}</td><td class="pr">${s.prac?s.prac.split(",").map(x=>{const m=x.trim().match(/^(\S+)\s+(\d)\/3/);return m?`<span class="pchip ${m[2]==="3"?"g":m[2]==="0"?"n":"w"}" title="Phần ${m[1]}: ${m[2]}/3 mức">${m[1]} · ${m[2]}/3</span>`:""}).join(""):'<span class="att">—</span>'}</td><td class="num att">${s.n}</td></tr>`).join("")+"</tbody>";
+  $("#tbl").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortBy={k,dir:sortBy.k===k?-sortBy.dir:(["name","cls","weak"].includes(k)?1:-1)};render()});
+  // top wrong items
+  const cnt={};withD.forEach(s=>s.wrong.forEach(n=>cnt[n]=(cnt[n]||0)+1));
+  const list=Object.entries(cnt).map(([n,c])=>({n:+n,c,p:Math.round(c/withD.length*100)})).sort((a,b)=>b.c-a.c||a.n-b.n).slice(0,10);
+  const I=$("#items");
+  I.innerHTML=list.length?list.map(o=>`<div class="itrow"><span class="ptag">${QT[o.n].p}</span><div class="q"><b>Câu ${o.n}.</b> ${esc(QT[o.n].t)}<br><span class="ans">Đáp án: ${esc(QT[o.n].a)}</span></div><div class="tr"><i style="width:${o.p}%"></i></div><div class="pc">${o.p}%</div></div>`).join(""):`<div class="empty">${withD.length?"Chưa có câu sai nào.":"Chưa có dữ liệu câu sai."}</div>`;
+  I.querySelectorAll(".itrow").forEach((r,i)=>hover(r,`${list[i].c}/${withD.length} học sinh làm sai`));
+  // kiến thức hay sai (từ nhật ký lỗi của học sinh)
+  const agg={};S.forEach(s=>Object.entries(s.errs||{}).forEach(([t,e])=>{const a=agg[t]=agg[t]||{w:0,tot:0,n:0};a.w+=e.w;a.tot+=e.t;a.n++}));
+  const tl=Object.entries(agg).map(([t,a])=>({t,w:a.w,tot:a.tot,n:a.n,p:Math.round(a.w/Math.max(a.tot,1)*100)})).sort((a,b)=>b.n-a.n||b.p-a.p).slice(0,10);
+  const TG=$("#tagsBox");TG.innerHTML="";
+  if(tl.length)tl.forEach(o=>TG.appendChild(barRow(esc(tagLabel(o.t)),Math.round(o.n/S.length*100),o.n+" em",`<b>${esc(tagLabel(o.t))}</b><br>${o.n}/${S.length} học sinh từng sai · tỉ lệ sai ${o.p}% (${o.w}/${o.tot} lượt làm)`,false)));
+  else TG.innerHTML='<div class="empty">Chưa có dữ liệu lỗi theo kiến thức.</div>';
+  // cần cô hỗ trợ trực tiếp
+  const need=S.filter(s=>s.assist.length||s.total<5).sort((a,b)=>a.total-b.total);
+  $("#assistBox").innerHTML=need.length?need.map(s=>{const top=Object.entries(s.errs||{}).sort((a,b)=>b[1].w-a[1].w).slice(0,2).map(([t])=>tagLabel(t));
+    return `<div class="asrow"><div><b>${esc(s.name)}</b> <span class="att">${esc(s.cls)}</span></div><div class="aschips">${s.total<5?`<span class="pchip n">Điểm ${fmt(s.total)}</span>`:""}${s.assist.map(k=>`<span class="pchip w">🤝 ${STEPNAME[k]}: ${s.steps[k].att} lần chưa đạt</span>`).join("")}${top.map(t=>`<span class="pchip">${esc(t)}</span>`).join("")}</div></div>`}).join(""):'<div class="empty">Không có em nào cần hỗ trợ trực tiếp 🎉</div>';
+  // tiến bộ theo thời gian
+  const days={};ALL.filter(r=>r.unit===unit&&(cls==="__all"||r.cls===cls)).forEach(r=>{if(!r.day)return;(days[r.day]=days[r.day]||[]).push(r.total)});
+  const dk=Object.keys(days).sort((a,b)=>{const f=x=>x.split("/").reverse().join("");return f(a).localeCompare(f(b))});
+  const TR=$("#trendBox");TR.innerHTML="";
+  dk.forEach(d=>{const v=days[d],a=v.reduce((x,y)=>x+y,0)/v.length;TR.appendChild(barRow(d,a*10,fmt(Math.round(a*100)/100),`<b>Ngày ${d}</b><br>${v.length} lượt nộp · điểm TB ${fmt(Math.round(a*100)/100)}`,false))});
+  const multi=S.filter(s=>s.prog!=null);
+  $("#trendNote").textContent=multi.length?`${multi.length} em nộp từ 2 lần trở lên: ${multi.filter(s=>s.prog>0).length} em tăng điểm, điểm tăng trung bình ${fmt(Math.round(multi.reduce((a,s)=>a+s.prog,0)/multi.length*100)/100)}.`:"Chưa có em nào nộp từ 2 lần trở lên.";
+  $("#demoNote").classList.toggle("show",isDemo);
+}
+
+/* ---- Sự kiện ---- */
+function load(text,demo){
+  const m=$("#msg");m.className="msg";
+  try{ALL=build(text);isDemo=!!demo;cls="__all";
+    if(!ALL.length)throw new Error("Không đọc được dòng nào có họ tên và điểm tổng.");
+    if(!demo){store.set("u4dash",text);m.className="msg ok";m.textContent="Đã đọc "+ALL.length+" lượt nộp.";$("#pasteBox").open=false}
+    render();
+  }catch(e){m.className="msg err";m.textContent=e.message;}
+}
+$("#go").onclick=()=>load($("#raw").value,false);
+$("#demo").onclick=()=>load(demoData(),true);
+let armed=false;
+$("#clear").onclick=e=>{if(!armed){armed=true;e.target.textContent="Bấm lần nữa để xóa";setTimeout(()=>{armed=false;e.target.textContent="Xóa dữ liệu"},3000);return}
+  armed=false;e.target.textContent="Xóa dữ liệu";store.del("u4dash");$("#raw").value="";ALL=[];isDemo=false;$("#msg").textContent="";$("#pasteBox").open=true;render();$("#demoNote").classList.remove("show")};
+$("#fClass").onchange=e=>{cls=e.target.value;render()};
+$("#fUnit").onchange=e=>{unit=+e.target.value;cls="__all";render()};
+document.querySelectorAll("#fMode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("#fMode button").forEach(x=>x.classList.toggle("on",x===b));render()});
+$("#copyGroups").onclick=async()=>{
+  const S=students();
+  const t=SKILLS.map(k=>{const low=S.filter(s=>s["p_"+k.k]!=null&&s["p_"+k.k]<50).sort((a,b)=>a["p_"+k.k]-b["p_"+k.k]);return k.label.toUpperCase()+" ("+low.length+" em):\n"+(low.length?low.map(s=>"- "+s.name+" ("+s.cls+") "+s[k.k].r+"/"+s[k.k].t).join("\n"):"- Không có")}).join("\n\n");
+  try{await navigator.clipboard.writeText(t);toast("Đã sao chép danh sách.")}catch(e){toast("Trình duyệt không cho sao chép.")}
+};
+
+/* ---- Dữ liệu mẫu (tên tự đặt) ---- */
+function demoData(){
+  const names=["Nguyễn Minh An","Trần Bảo Châu","Lê Gia Huy","Phạm Khánh Linh","Hoàng Đức Nam","Võ Thảo Nhi","Đặng Quốc Bảo","Bùi Ngọc Hân","Đỗ Tuấn Kiệt","Ngô Phương Anh","Dương Hải Đăng","Lý Mỹ Duyên","Phan Thành Đạt","Vũ Khánh Vy","Trịnh Gia Bảo","Mai Thu Trang","Hồ Nhật Minh","Châu Tú Anh"];
+  let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const hard={6:.35,10:.25,11:.2,19:.3,23:.3,29:.25,32:.35,34:.4,36:.2,38:.3,39:.45,40:.3};
+  const SKMAP={I:"n",II:"l",III:"d",IV:"d",V:"d",VI:"v",VII:"v",VIII:"v"};
+  const rows=[["Dấu thời gian","Họ và tên","Lớp","Điểm tổng","Nghe","Ngữ âm - Từ vựng - Ngữ pháp","Đọc hiểu","Viết","Chi tiết câu sai"]];
+  const one=(n,c,lv,t)=>{const wr=[],sk={n:[0,0],l:[0,0],d:[0,0],v:[0,0]};
+    Object.entries(QT).forEach(([q,o])=>{const k=SKMAP[o.p];sk[k][1]++;const extra=(o.p>="VI"&&o.p!=="V"?.12:0);if(rnd()<lv-(hard[q]||0)-extra)sk[k][0]++;else wr.push(q)});
+    const r=sk.n[0]+sk.l[0]+sk.d[0]+sk.v[0];
+    const pc={};wr.forEach(q=>pc[QT[q].p]=(pc[QT[q].p]||0)+1);const weak=PARTS.filter(p=>(pc[p]||0)/PART_N[p]>0.5);
+    const pr=weak.length?" | Bổ trợ: "+weak.map(p=>p+" "+Math.min(3,Math.floor(rnd()*4))+"/3").join(", "):"";
+    const TM={1:"l:detail",2:"l:detail",3:"l:detail",4:"l:detail",5:"p:k",6:"p:stress",7:"v:communal house",8:"v:terraced",9:"v:raise",10:"g:cnt",11:"g:sa",12:"g:wh",13:"c:comm",14:"c:comm",15:"r:sign",16:"r:sign"};
+    const tg=q=>TM[q]||(q<=22?"r:detail":q<=28?"r:cloze":q<=34?"w:form":q<=36?"w:dict":"w:rewrite");
+    const er={};wr.forEach(q=>{const t=tg(+q);er[t]=(er[t]||0)+1});["v:overlook","v:feature","g:yn","p:g"].forEach(t=>{if(rnd()>lv)er[t]=(er[t]||0)+1+Math.floor(rnd()*2)});
+    const errS=Object.entries(er).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t,w])=>t+" "+w+"/"+(w+2+Math.floor(rnd()*4))).join(", ");
+    const st=["vocab","pron","gram","read","listen"].map(s=>{const a=rnd()>lv?1+Math.floor(rnd()*3):0;return s+" "+a+(a>=3?"HF":a?"F":"")+(rnd()<lv-.3?"C":"")}).filter(x=>!/ 0$/.test(x));
+    rows.push([t,n,c,String(r*0.25).replace(".",","),sk.n.join("/"),sk.l.join("/"),sk.d.join("/"),sk.v.join("/"),(wr.length?"Sai: "+wr.join(", "):"không sai câu nào")+pr+" | Lộ trình: "+(4+Math.floor(rnd()*3))+"/6"+(errS?" | Lỗi: "+errS:"")+(st.length?" | Bước: "+st.join(", "):"")])};
+  const lvs=names.map(()=>.4+rnd()*.5);
+  names.forEach((n,i)=>one(n,i<10?"8A4":"8A5",lvs[i],"25/11/2026 20:"+String(10+i).padStart(2,"0")+":00"));
+  names.forEach((n,i)=>{if(i%2===0)one(n,i<10?"8A4":"8A5",Math.min(.97,lvs[i]+.15),"02/12/2026 19:"+String(10+i).padStart(2,"0")+":00")});
+  return rows.map(r=>r.join("\t")).join("\n");
+}
+
+/* ---- Khởi động ---- */
+const saved=store.get("u4dash");
+if(saved){$("#raw").value=saved;load(saved,false)}
+</script>
+</body>
+</html>
