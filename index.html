@@ -433,6 +433,21 @@ section{scroll-margin-top:80px}
 .minipic svg{width:100%;height:100%}
 .emo{font-size:3.4rem;line-height:1}
 body.locked{overflow:hidden}
+.dtabs{display:flex;gap:6px;margin:0 0 12px}.dtabs button{border:1px solid #e1d3bd;background:#fffdf8;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;color:#7a6a58;cursor:pointer}.dtabs button.on{background:#5e3119;border-color:#5e3119;color:#fff}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#c0392b;color:#fff;font-size:.75rem;line-height:18px;text-align:center;vertical-align:2px}
+#oFriends{margin-top:14px}#oFriends h4{margin:14px 0 6px;font-size:.95rem}.frq{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #d9c9b0;border-radius:10px;font:inherit}
+.frow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f0e6d6}.frow .fn{flex:1;min-width:0}.frow .fn small{display:block;color:#8a7a68;font-size:.8rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#cfc3b2;flex:none}.dot.on{background:#2f9e5b;box-shadow:0 0 0 3px #2f9e5b33}
+.xbtn{border:0;background:none;color:#a08f7b;cursor:pointer;font:inherit;padding:4px 6px}
+.roomg{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.roomg>div:last-child{flex:1;min-width:240px}.qrbox{text-align:center}.qrbox svg{display:block;border-radius:10px;border:1px solid #eadfcd}.qrbox small{color:#8a7a68}
+.rcode{font-size:2.6rem;font-weight:900;letter-spacing:.2em;color:#5e3119;line-height:1.1}.wait{font-weight:700;color:#8a4b2a}
+.oopp{text-align:center;color:#7a6a58;font-size:.9rem;margin:4px 0}.cd{font-size:1.4rem;font-weight:800;color:#8a4b2a}
+.invbox{position:fixed;right:16px;bottom:16px;z-index:150;background:#fffdf8;border:2px solid #8a4b2a;border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:10px;max-width:320px}.invbox .row{gap:8px}
+.modecard.b{border-color:#e0a33a}
+.bxme{background:#fff6e5;border:1px solid #f0d9a8;border-radius:12px;padding:10px 14px;margin:8px 0 12px}
+.bxt{display:flex;flex-direction:column;gap:6px}.bxr{display:flex;align-items:center;gap:12px;background:#fffdf8;border:1px solid #eee2cf;border-radius:12px;padding:9px 14px}
+.bxr .rk{width:34px;text-align:center;font-weight:800;color:#8a7a68;font-size:1.05rem}.bxr.top .rk{font-size:1.5rem}.bxr .nm{flex:1;min-width:0}.bxr .nm small{display:block;color:#8a7a68}
+.bxr .vl{text-align:right}.bxr .vl b{font-size:1.15rem;color:#5e3119}.bxr .vl small{display:block;color:#8a7a68;font-size:.78rem}.bxr.me{background:#fff1d6;border-color:#e0a33a}
 .acct{position:fixed;inset:0;z-index:200;background:rgba(43,33,27,.55);display:grid;place-items:center;padding:16px;overflow:auto}
 .acard{background:#fffdf8;border-radius:18px;padding:22px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .ahead{display:flex;gap:12px;align-items:center;margin-bottom:16px}.ahead small{display:block;color:#7a6a58}
@@ -477,7 +492,7 @@ body.locked{overflow:hidden}
 @media (max-width:760px){.lvtabs{grid-template-columns:1fr}.grid2c{grid-template-columns:1fr}}
 
 /* ---- chế độ giáo viên ---- */
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
 .modecard{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--leaf);border-radius:18px;padding:16px 18px;box-shadow:0 3px 0 #9cc5ab}
 .modecard.t{border-color:var(--wood);box-shadow:0 3px 0 var(--wood)}
 .modecard b{display:block;font-size:1.15rem}.modecard small{color:var(--muted)}.mic{font-size:2.2rem}
@@ -621,6 +636,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
     </div>
     <div class="modes">
       <a class="modecard curU" href="#u4"><span class="mic">🎒</span><span><b>Học sinh</b><small>Học theo lộ trình từng Unit, 3 cấp độ, báo cáo học tập</small></span></a>
+      <a class="modecard b" href="#bxh"><span class="mic">🏆</span><span><b>Bảng xếp hạng</b><small>Tiến độ học và điểm thi thử của cả khối</small></span></a>
       <a class="modecard t" href="#giao-vien"><span class="mic">👩‍🏫</span><span><b>Giáo viên</b><small>Trình chiếu trên lớp, phiếu học tập phân hóa, thống kê</small></span></a>
     </div>
     <h2 style="margin-top:26px">Các Unit</h2>
@@ -894,13 +910,54 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
     <h2>Trò chơi</h2>
     <p class="lead">Chọn một trò chơi. Tỉ thí và Thách đấu dùng câu hỏi trộn từ từ vựng, hình ảnh, nghe và ngữ pháp của Unit em đang học.</p>
     <div class="gmodes" id="gmodes">
-      <button data-g="duel" class="on"><b>⚔️ Tỉ thí 1-1</b><span>2 bạn hoặc 2 đội đấu trên cùng màn hình</span></button>
+      <button data-g="duel" class="on"><b>⚔️ Tỉ thí 1-1 <span class="badge" id="frBadge" hidden></span></b><span>Đấu online với bạn bè, hoặc 2 đội trên cùng màn hình</span></button>
       <button data-g="chal"><b>🏆 Thách đấu bạn bè</b><span>Chơi rồi gửi mã cho bạn đấu lại</span></button>
       <button data-g="mem"><b>🃏 Lật thẻ tìm cặp</b><span>Chơi một mình, phá kỷ lục</span></button>
     </div>
 
     <!-- DUEL -->
     <div class="gpane on" id="g-duel">
+      <div class="dtabs" id="dTabs"><button data-d="on" class="on">🌐 Đấu online</button><button data-d="loc">🖥 Chung 1 máy</button></div>
+      <div id="dOn">
+        <p class="note" id="oNeed" hidden></p>
+        <div id="oWrap">
+          <div class="grid-ch" id="oLobby">
+            <div class="card">
+              <h3 style="margin:0 0 6px">Tạo phòng</h3>
+              <p class="note" style="margin:0 0 12px">Em tạo phòng, rồi bạn quét mã QR, nhập mã phòng, hoặc em mời bạn bè đang online. Hai bạn làm cùng bộ câu hỏi của Unit đang học, trả lời đúng và nhanh thì đòn tấn công mạnh hơn.</p>
+              <div class="row"><label class="fld" style="margin:0">Số câu<select id="oLen"><option>10</option><option selected>15</option><option>20</option></select></label>
+              <button class="btn" id="oNew" style="align-self:flex-end">⚔️ Tạo phòng</button></div>
+            </div>
+            <div class="card">
+              <h3 style="margin:0 0 6px">Vào phòng</h3>
+              <p class="note" style="margin:0 0 12px">Nhập mã phòng 5 ký tự bạn đọc cho em, hoặc quét mã QR trên máy của bạn.</p>
+              <label class="fld">Mã phòng<input id="oCode" maxlength="5" placeholder="VD: K7M2Q" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.15em;font-weight:800"></label>
+              <button class="btn alt" id="oJoin">🚪 Vào phòng</button>
+              <div class="warn" id="oErr"></div>
+            </div>
+          </div>
+          <div class="card" id="oRoom" hidden></div>
+          <div class="arena" id="oPlay" hidden>
+            <div class="hud">
+              <div class="pl p1"><div class="nm" id="oP1"></div><div class="hp"><i id="oHp1"></i></div><div class="hpn" id="oHpN1">100</div></div>
+              <div class="mid"><div class="qn" id="oQn"></div><div class="clock" id="oClock">15</div></div>
+              <div class="pl p2"><div class="nm" id="oP2"></div><div class="hp"><i id="oHp2"></i></div><div class="hpn" id="oHpN2">100</div></div>
+            </div>
+            <div class="oopp" id="oOpp"></div>
+            <div class="dq" id="oQ"></div>
+            <div class="pad solo" id="oPad"></div>
+            <div class="dmsg" id="oMsg"></div>
+          </div>
+          <div class="card dend" id="oEnd" hidden></div>
+          <div class="card" id="oFriends">
+            <h3 style="margin:0 0 8px">👥 Bạn bè</h3>
+            <p class="note" style="margin:0 0 8px">Chỉ bạn bè mới mời nhau tỉ thí được. Tìm bạn theo tên hoặc tên đăng nhập rồi bấm “Kết bạn”, bạn đồng ý là xong.</p>
+            <input id="frQ" placeholder="🔍 Tìm bạn: gõ tên hoặc tên đăng nhập" autocomplete="off" class="frq">
+            <div id="frRes"></div><div id="frInc"></div><div id="frList"></div>
+          </div>
+        </div>
+      </div>
+      <div id="dLoc" hidden>
       <div class="card dsetup" id="dSetup">
         <div class="dnames">
           <label class="fld p1">Người chơi 1 (bên trái)<input id="dN1" value="Đội Đỏ" maxlength="18"></label>
@@ -929,6 +986,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
         <div class="dmsg" id="dMsg"></div>
       </div>
       <div class="card dend" id="dEnd" hidden></div>
+      </div>
     </div>
 
     <!-- CHALLENGE -->
@@ -969,6 +1027,16 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
       <div class="board" id="board"></div>
       <div class="win" id="gwin"></div>
     </div>
+  </section>
+
+  <!-- BẢNG XẾP HẠNG -->
+  <section id="bxh">
+    <a href="#home" class="back">← Trang chủ</a>
+    <h2>🏆 Bảng xếp hạng</h2>
+    <p class="lead">Toàn khối 8 (8A1–8A6).</p>
+    <div class="row" style="justify-content:space-between;align-items:center"><div class="dtabs" id="bxTabs" style="margin:0"><button data-b="prog" class="on">📈 Tiến độ học</button><button data-b="mock">📝 Thi thử</button></div><button class="btn light sm" id="bxReload">↻ Tải lại</button></div>
+    <p class="note" id="bxNote"></p>
+    <div id="bxMe"></div><div id="bxList"></div>
   </section>
 
   <!-- 6 EXAM -->
@@ -1029,6 +1097,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
 <footer>Nội dung do giáo viên biên soạn để học sinh ôn tập · Phát âm từ đơn: bản thu giọng người thật từ <a href="am-thanh.html" target="_blank" rel="noopener">Wiktionary / Wikimedia Commons</a> (CC BY-SA); câu và cụm từ dùng giọng đọc của trình duyệt<br>
   <button class="linkbtn" id="tLink">🔐 Chế độ giáo viên</button>
   <form id="tPin" class="tpin" hidden><input id="tPinIn" type="password" inputmode="numeric" placeholder="Mã giáo viên" autocomplete="off"><button class="btn sm">Mở</button></form></footer>
+
+<div class="invbox" id="invBox" hidden></div>
 
 <div class="acct" id="acct" hidden>
   <div class="acard">
@@ -1211,16 +1281,18 @@ function ttsSpeak(text){
 }
 
 /* ---------- ĐIỀU HƯỚNG ---------- */
-const VIEWS=["home","u4","bao-cao","giao-vien","trinh-chieu","phieu","u-soon","tu-vung","phat-am","ngu-phap","bai-doc","nghe-hieu","de-luyen","luyen-nghe","tro-choi","nop-bai","giua-ki","cuoi-ki"];
+const VIEWS=["home","u4","bao-cao","giao-vien","trinh-chieu","phieu","u-soon","tu-vung","phat-am","ngu-phap","bai-doc","nghe-hieu","de-luyen","luyen-nghe","tro-choi","nop-bai","giua-ki","cuoi-ki","bxh"];
 function route(){
   let id=location.hash.slice(1)||"home";
+  const jm=id.match(/^join=([A-Za-z0-9]{5})$/);
+  if(jm&&typeof goJoin==="function"){const c=jm[1].toUpperCase();history.replaceState(null,"","#tro-choi");if(online()){ONLINE_PASS=true;JOIN_NEXT=c;id="tro-choi"}else{try{sessionStorage.setItem("e8join",c)}catch(e){}if(API_URL)showAcct("Em đăng nhập để vào phòng tỉ thí "+c+".");id="home"}}
   const m=id.match(/^u(\d+)$/);
   if(m){const un=+m[1];if(UD[un]){setUnit(un);id="u4"}else if(un>=1&&un<=12){renderSoon(un);id="u-soon"}}
   if(!VIEWS.includes(id)||id==="u-soon"&&!m)id="home";
   if((id==="trinh-chieu"||id==="phieu")&&!TEACHER){location.replace("#giao-vien");return}
   const si=STEP_OF_VIEW[id];
   if(si!=null&&!stepOpen(si)){toast("🔒 Em cần hoàn thành bước trước để mở bước này.");location.replace("#u"+CUR);return}
-  if(id in EXTRA_VIEWS&&!TEACHER){
+  if(id in EXTRA_VIEWS&&!TEACHER&&!(id==="tro-choi"&&typeof ONLINE_PASS!=="undefined"&&ONLINE_PASS)){
     if(id==="nop-bai"?!P.exam:!stepPassed(0)){toast(id==="nop-bai"?"🔒 Em làm bài kiểm tra ở Bước 6 trước nhé.":"🔒 Hoạt động này mở sau khi em qua bước Từ vựng.");location.replace("#u"+CUR);return}
   }
   show(id);
@@ -1239,6 +1311,8 @@ function show(id){
   if(id==="trinh-chieu"){$("#tvStage").hidden=true;$("#tvEnd").hidden=true;$("#tvSetup").hidden=false}
   if(id==="phieu")renderWS();
   if(id==="nop-bai")renderSubmit();
+  if(id==="bxh"&&typeof renderBoard==="function")renderBoard();
+  if(id==="tro-choi"&&typeof duelTab==="function"){if(!(typeof O!=="undefined"&&O&&O.active))duelTab(online()?"on":"loc");consumeJoin()}
   if(REV[id])REV[id].render();
   if(id==="de-luyen"){if(!$("#examBody").children.length)renderExam();if($("#pracPlay").hidden)renderPracList();}
   if(id==="phat-am"&&!$("#pronList").children.length)renderPron();
@@ -1800,6 +1874,7 @@ document.querySelectorAll("#gmodes button").forEach(b=>b.onclick=()=>{
 });
 
 function resetGames(){
+  if(typeof O!=="undefined"&&O&&O.active&&!O.over&&!JOIN_NEXT)leaveRoom(true);
   const busy=(D&&D.active)||(C&&C.active);stopDuel();stopChal();
   if(busy){$("#dArena").hidden=true;$("#dSetup").hidden=false;$("#cPlay").hidden=true;$("#cSetup").hidden=false}
 }
@@ -1832,7 +1907,7 @@ function duelAns(p,i){
     D.done=true;clearInterval(D.tm);
     const left=Math.max(0,QTIME-(Date.now()-D.t0)),dmg=6+Math.round(6*left/QTIME);
     D.hp[o]-=dmg;D.right[p]++;updHp();
-    const el=document.querySelector(`.pl.p${o+1}`);el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit");
+    const el=document.querySelector(`#dArena .pl.p${o+1}`);el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit");
     reveal(pad,q.a);reveal($("#dPad"+(o+1)),q.a,D.wrong[o]);
     $("#dMsg").innerHTML=`<span style="color:var(--p${p+1})">⚡ ${esc(D.names[p])} tấn công! −${dmg} HP</span>`;
     D.nx=setTimeout(nextDuel,1700);
@@ -1961,7 +2036,8 @@ function renderPath(){
       <a class="pcard" ${open?`href="#${s.view}"`:""}><div class="ptype">${s.type}</div><div class="ptitle">${s.title}</div><div class="pdesc">${s.desc}</div><div class="prule">Điều kiện qua bước: ${s.rule}</div>${stat}${i<5&&lvBest(s.id,"c")!=null&&lvBest(s.id,"c")>=C_NEED?'<span class="pchal">🚀 Vượt Thử thách</span>':""}</a></div>`}).join("");
   const xs=[
     {v:"bao-cao",ic:"📊",t:"Báo cáo học tập",d:"Kiến thức em hay sai và bài luyện gợi ý",free:1},
-    {v:"tro-choi",ic:"⚔️",t:"Trò chơi & Tỉ thí",d:"Tỉ thí 1-1, thách đấu bạn bè, lật thẻ",need:0},
+    {v:"tro-choi",ic:"⚔️",t:"Trò chơi & Tỉ thí",d:"Tỉ thí online với bạn bè, thách đấu, lật thẻ",need:0},
+    {v:"bxh",ic:"🏆",t:"Bảng xếp hạng",d:"Tiến độ học và điểm thi thử cả khối",free:1},
     {v:"luyen-nghe",ic:"🎧",t:"Khởi động nghe từ",d:"Nghe và chọn từ, chính tả",need:0},
     {v:"de-luyen",ic:"🎯",t:"Bài luyện bổ trợ",d:"Mở sau bài kiểm tra, theo phần em còn yếu",need:5,prac:1},
     {v:"nop-bai",ic:"📨",t:"Nộp kết quả cho cô",d:"Gửi điểm bài kiểm tra",need:5,exam:1}];
@@ -4471,7 +4547,7 @@ function syncState(s){const b=$("#acctBtn");if(!b)return;b.dataset.s=s;b.title={
 async function syncNow(){
   if(!API_URL||!ACCT||syncing)return;const keys=Object.keys(dirty);if(!keys.length)return;
   syncing=true;const items={};keys.forEach(k=>items[k]=rawGet(k)||"");
-  try{const r=await api({action:"save",u:ACCT.u,tok:ACCT.tok,items,summary:progSummary()});
+  try{const r=await api({action:"save",u:ACCT.u,tok:ACCT.tok,items,summary:progSummary(),m:progMetrics()});
     if(r.ok){keys.forEach(k=>delete dirty[k]);rawSet("e8dirty",JSON.stringify(dirty));syncState("ok")}
     else if(r.auth===false)sessionLost();else syncState("err")}
   catch(e){syncState("off")}finally{syncing=false}
@@ -4484,7 +4560,7 @@ async function flushLogs(){
 }
 setInterval(()=>{syncNow();flushLogs()},30000);addEventListener("online",()=>{syncNow();flushLogs()});
 addEventListener("pagehide",()=>{if(!API_URL||!ACCT||!Object.keys(dirty).length||!navigator.sendBeacon)return;const items={};Object.keys(dirty).forEach(k=>items[k]=rawGet(k)||"");
-  navigator.sendBeacon(API_URL,new Blob([JSON.stringify({action:"save",u:ACCT.u,tok:ACCT.tok,items,summary:progSummary()})],{type:"text/plain"}))});
+  navigator.sendBeacon(API_URL,new Blob([JSON.stringify({action:"save",u:ACCT.u,tok:ACCT.tok,items,summary:progSummary(),m:progMetrics()})],{type:"text/plain"}))});
 function sessionLost(){ACCT=null;rawDel("e8acct");syncState("auth");showAcct("Phiên đăng nhập đã hết hoặc tài khoản đang chờ duyệt. Em đăng nhập lại nhé.")}
 /* ---- màn hình đăng nhập ---- */
 function showAcct(msg){$("#acct").hidden=false;document.body.classList.add("locked");aTab("in");if(msg)aMsg(msg)}
@@ -4524,6 +4600,239 @@ $("#acctBtn").onclick=async()=>{
   syncKeys().forEach(rawDel);["e8acct","e8dirty","u4name","u4class"].forEach(rawDel);location.reload();
 };
 
+/* ---------- Mã QR (tự viết, chế độ byte, mức sửa lỗi M, phiên bản 1–10) ---------- */
+const QR=(()=>{
+  const ECC={L:[0,7,10,15,20,26,18,20,24,30,18],M:[0,10,16,26,18,24,16,18,22,22,26]},
+        NB={L:[0,1,1,1,1,1,2,2,2,2,4],M:[0,1,1,1,2,2,4,4,4,5,5]},FB={L:1,M:0};
+  const rawMods=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=(v,e)=>Math.floor(rawMods(v)/8)-ECC[e][v]*NB[e][v];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x}return z&255};
+  function rsDiv(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=mul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=mul(root,2)}return r}
+  function rsRem(data,div){const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r}
+  function alignPos(v){if(v===1)return[];const n=Math.floor(v/7)+2,size=v*4+17,step=Math.ceil((v*4+4)/(n*2-2))*2,res=[6];for(let p=size-7;res.length<n;p-=step)res.splice(1,0,p);return res}
+  function make(text,ecl){
+    ecl=ecl||"M";const bytes=[...new TextEncoder().encode(text)];let v=1;
+    for(;v<=10;v++)if(4+8+bytes.length*8<=dataCw(v,ecl)*8)break;if(v>10)throw new Error("QR quá dài");
+    const bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push((x>>>i)&1)};
+    put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));
+    const cap=dataCw(v,ecl)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let p=0xec;bits.length<cap;p^=0xec^0x11)put(p,8);
+    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bits[i+j];data.push(b)}
+    const nb=NB[ecl][v],ec=ECC[ecl][v],raw=Math.floor(rawMods(v)/8),nShort=nb-raw%nb,shortLen=Math.floor(raw/nb),div=rsDiv(ec),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+shortLen-ec+(i<nShort?0:1));k+=d.length;const e=rsRem(d,div);if(i<nShort)d.push(0);blocks.push(d.concat(e))}
+    const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==shortLen-ec||j>=nShort)cw.push(b[i])});
+    const N=v*4+17,M=[...Array(N)].map(()=>Array(N).fill(false)),F=[...Array(N)].map(()=>Array(N).fill(false));
+    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+    for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<N&&yy>=0&&yy<N)set(xx,yy,d!==2&&d!==4)}};
+    finder(3,3);finder(N-4,3);finder(3,N-4);
+    const ap=alignPos(v);ap.forEach((a,i)=>ap.forEach((b,j)=>{if((i===0&&j===0)||(i===0&&j===ap.length-1)||(i===ap.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const fmt=mask=>{const d=FB[ecl]<<3|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412,g=i=>((b>>>i)&1)===1;
+      for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+      for(let i=0;i<8;i++)set(N-1-i,8,g(i));for(let i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,true)};
+    fmt(0);
+    if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1f25);const b=v<<12|r;for(let i=0;i<18;i++){const bit=((b>>>i)&1)===1,a=N-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit)}}
+    let k=0;for(let right=N-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<N;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?N-1-vert:vert;
+      if(!F[y][x]&&k<cw.length*8){M[y][x]=((cw[k>>>3]>>>(7-(k&7)))&1)===1;k++}}}
+    const maskF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=m=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&maskF[m](x,y))M[y][x]=!M[y][x]};
+    const penalty=()=>{let p=0;const line=g=>{for(let i=0;i<N;i++){let run=1;for(let j=1;j<=N;j++){if(j<N&&g(i,j)===g(i,j-1))run++;else{if(run>=5)p+=run-2;run=1}}
+        for(let j=0;j+10<N;j++){const s=[...Array(11)].map((_,t)=>g(i,j+t)?1:0).join("");if(s==="10111010000"||s==="00001011101")p+=40}}};
+      line((i,j)=>M[i][j]);line((i,j)=>M[j][i]);
+      for(let y=0;y+1<N;y++)for(let x=0;x+1<N;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+      const dark=M.flat().filter(Boolean).length;p+=Math.floor(Math.abs(dark*20-N*N*10)/(N*N))*10;return p};
+    let best=0,bp=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const p=penalty();if(p<bp){bp=p;best=m}apply(m)}
+    apply(best);fmt(best);return M;
+  }
+  function svg(text,px){const M=make(text),N=M.length,q=4;let d="";M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+q} ${y+q}h1v1h-1z`}));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N+2*q} ${N+2*q}" width="${px||180}" height="${px||180}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+  return {make,svg};
+})();
+
+/* ================= TỈ THÍ ONLINE · BẠN BÈ · BẢNG XẾP HẠNG ================= */
+const SITE_URL="https://tuhoctienganh8.github.io/tieng-anh-8/";
+function online(){return !!(API_URL&&ACCT)}
+async function oapi(action,d){const r=await api(Object.assign({action,u:ACCT.u,tok:ACCT.tok},d||{}));if(r&&r.auth===false){sessionLost();throw new Error("auth")}return r}
+function progMetrics(){
+  let p=0;Object.keys(UD).forEach(n=>{try{p+=progOf(+n).done}catch(e){}});
+  const t={};[["gk1","gk"],["ck1","ck"]].forEach(([k,pre])=>{const s=jget(k,{})||{};p+=Math.min(s.step||0,8);Object.entries(s.res||{}).forEach(([id,r])=>{if(r&&r.best!=null)t[pre+"-"+id]=r.best})});
+  return {p,t};
+}
+/* ---- lời mời kết bạn / tỉ thí: kiểm tra mỗi 30 giây ---- */
+let lastReq=-1;const seenInv=new Set();
+async function pingNow(){
+  if(!online()||document.hidden)return;
+  try{const r=await oapi("ping");if(!r.ok)return;
+    if(r.req>0&&r.req!==lastReq&&lastReq>=0)toast(`👥 Em có ${r.req} lời mời kết bạn. Vào Trò chơi → Tỉ thí 1-1 để xem.`);
+    lastReq=r.req;const b=$("#frBadge");if(b){b.textContent=r.req||"";b.hidden=!r.req}
+    (r.inv||[]).forEach(x=>{if(!seenInv.has(x.code)&&!(O&&O.active)){seenInv.add(x.code);showInvite(x)}});
+  }catch(e){}
+}
+setInterval(pingNow,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pingNow()});
+function showInvite(x){
+  const b=$("#invBox");b.innerHTML=`<div><b>⚔️ ${esc(x.name)} (${esc(x.cls)})</b> mời em tỉ thí<br><small>Unit ${x.unit} · ${x.len} câu</small></div>
+    <div class="row"><button class="btn sm" id="invYes">Nhận lời</button><button class="btn light sm" id="invNo">Để sau</button></div>`;
+  b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,90000);
+  $("#invNo").onclick=()=>b.hidden=true;$("#invYes").onclick=()=>{b.hidden=true;goJoin(x.code)};
+}
+/* ---- vào phòng bằng mã / QR / lời mời ---- */
+var ONLINE_PASS=false,JOIN_NEXT=null;
+function goJoin(code){ONLINE_PASS=true;JOIN_NEXT=code;if(document.querySelector("#tro-choi.on"))consumeJoin();else location.hash="#tro-choi"}
+function consumeJoin(){if(!JOIN_NEXT)return;const c=JOIN_NEXT;JOIN_NEXT=null;document.querySelectorAll("#gmodes button").forEach(x=>x.classList.toggle("on",x.dataset.g==="duel"));document.querySelectorAll(".gpane").forEach(p=>p.classList.toggle("on",p.id==="g-duel"));duelTab("on");joinRoom(c)}
+function pendingJoin(){let c=null;try{c=sessionStorage.getItem("e8join");sessionStorage.removeItem("e8join")}catch(e){}if(c&&online())goJoin(c)}
+
+/* ---- giao diện: chuyển giữa Đấu online / Chung 1 máy ---- */
+function duelTab(t){document.querySelectorAll("#dTabs button").forEach(b=>b.classList.toggle("on",b.dataset.d===t));$("#dOn").hidden=t!=="on";$("#dLoc").hidden=t!=="loc";if(t==="on")renderOnline()}
+document.querySelectorAll("#dTabs button").forEach(b=>b.onclick=()=>{if(O&&O.active&&b.dataset.d!=="on"){toast("Em đang trong phòng tỉ thí.");return}duelTab(b.dataset.d)});
+function renderOnline(){
+  const ok=online();$("#oNeed").hidden=ok;$("#oWrap").hidden=!ok;
+  if(!ok){$("#oNeed").innerHTML=API_URL?"Đấu online cần đăng nhập tài khoản học sinh.":"Đấu online chưa được bật.";return}
+  if(!(O&&O.active)){$("#oLobby").hidden=false;$("#oRoom").hidden=true;$("#oPlay").hidden=true}
+  renderFriends();
+}
+
+/* ---- bạn bè ---- */
+let FR={fr:[],inc:[],out:[]},frTm=null;
+async function renderFriends(){
+  if(!online())return;clearTimeout(frTm);
+  try{const r=await oapi("friends");if(r.ok)FR=r}catch(e){}
+  drawFriends();
+  if(document.querySelector("#tro-choi.on")&&!$("#dOn").hidden)frTm=setTimeout(renderFriends,15000);
+}
+function drawFriends(){
+  const inRoom=O&&O.role==="host"&&O.room&&O.room.st==="wait";
+  const row=(f,btns)=>`<div class="frow"><span class="dot ${f.on?"on":""}" title="${f.on?"Đang online":"Không online"}"></span><span class="fn"><b>${esc(f.name)}</b><small>${esc(f.cls)} · ${esc(f.u)}</small></span>${btns}</div>`;
+  $("#frInc").innerHTML=FR.inc.length?`<h4>Lời mời kết bạn (${FR.inc.length})</h4>`+FR.inc.map(f=>row(f,`<button class="btn sm" data-acc="${f.u}">Đồng ý</button><button class="btn light sm" data-rm="${f.u}">Từ chối</button>`)).join(""):"";
+  $("#frList").innerHTML=`<h4>Bạn bè (${FR.fr.length}) · ${FR.fr.filter(f=>f.on).length} đang online</h4>`+(FR.fr.length?FR.fr.map(f=>row(f,
+      (inRoom&&f.on?`<button class="btn sm" data-inv="${f.u}">⚔️ Mời</button>`:"")+`<button class="xbtn" data-un="${f.u}" title="Hủy kết bạn">✕</button>`)).join(""):`<p class="note">Em chưa có bạn bè. Tìm bạn ở ô phía trên rồi bấm “Kết bạn”.</p>`)
+    +(FR.out.length?`<p class="note">Đang chờ đồng ý: ${FR.out.map(f=>esc(f.name)).join(", ")}</p>`:"");
+  const box=$("#oFriends");
+  box.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>frAct("fadd",{to:b.dataset.acc},"Đã thành bạn bè!"));
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>frAct("fremove",{who:b.dataset.rm},"Đã từ chối."));
+  box.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>{if(b.dataset.arm){frAct("fremove",{who:b.dataset.un},"Đã hủy kết bạn.");return}b.dataset.arm=1;b.textContent="Hủy?";setTimeout(()=>{delete b.dataset.arm;b.textContent="✕"},3000)});
+  box.querySelectorAll("[data-inv]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await oapi("invite",{code:O.room.code,to:b.dataset.inv});toast(r.ok?"Đã gửi lời mời. Bạn sẽ thấy lời mời trong vòng 30 giây.":r.err)}catch(e){toast("Chưa gửi được, em thử lại.")}b.textContent="Đã mời"});
+}
+async function frAct(a,d,msg){try{const r=await oapi(a,d);if(r.ok){toast(r.st==="Chờ"?"Đã gửi lời mời kết bạn.":msg);renderFriends();frSearch()}else toast(r.err||"Chưa làm được.")}catch(e){toast("Không kết nối được máy chủ.")}}
+let fsTm=null;$("#frQ").oninput=()=>{clearTimeout(fsTm);fsTm=setTimeout(frSearch,450)};
+async function frSearch(){
+  const q=$("#frQ").value.trim(),el=$("#frRes");if(q.length<2){el.innerHTML="";return}
+  try{const r=await oapi("fsearch",{q});if(!r.ok)return;const has=(L,u)=>L.some(f=>f.u===u);
+    el.innerHTML=r.list.length?r.list.map(p=>`<div class="frow"><span class="fn"><b>${esc(p.name)}</b><small>${esc(p.cls)} · ${esc(p.u)}</small></span>${
+      has(FR.fr,p.u)?`<span class="note">Bạn bè</span>`:has(FR.out,p.u)?`<span class="note">Đã gửi</span>`:has(FR.inc,p.u)?`<button class="btn sm" data-acc2="${p.u}">Đồng ý</button>`:`<button class="btn sm" data-add="${p.u}">＋ Kết bạn</button>`}</div>`).join(""):`<p class="note">Không tìm thấy. Em thử gõ tên khác hoặc tên đăng nhập.</p>`;
+    el.querySelectorAll("[data-add],[data-acc2]").forEach(b=>b.onclick=()=>{b.disabled=true;frAct("fadd",{to:b.dataset.add||b.dataset.acc2},"Đã thành bạn bè!")});
+  }catch(e){}
+}
+
+/* ---- phòng tỉ thí ---- */
+var O=null;
+const roomUrl=c=>SITE_URL+"#join="+c;
+$("#oNew").onclick=async e=>{
+  e.target.disabled=true;try{const r=await oapi("room",{unit:CUR,len:+$("#oLen").value});if(!r.ok){toast(r.err);return}
+    O={active:true,role:"host",room:r.room,off:r.now-Date.now()};showRoom();pollRoom()}catch(err){toast("Không kết nối được máy chủ.")}finally{e.target.disabled=false}};
+$("#oJoin").onclick=()=>{const c=$("#oCode").value.trim().toUpperCase();if(c.length!==5){$("#oErr").textContent="Mã phòng gồm 5 ký tự.";return}joinRoom(c)};
+$("#oCode").onkeydown=e=>{if(e.key==="Enter")$("#oJoin").click()};
+async function joinRoom(code){
+  if(!online()){try{sessionStorage.setItem("e8join",code)}catch(e){}showAcct("Em đăng nhập để vào phòng tỉ thí "+code+".");return}
+  $("#oErr").textContent="";
+  try{const r=await oapi("join",{code});if(!r.ok){$("#oErr").textContent=r.err;toast(r.err);return}
+    if(r.room.unit!==CUR){setUnit(r.room.unit);toast(`Phòng này đấu Unit ${r.room.unit}.`)}
+    O={active:true,role:r.me,room:r.room,off:r.now-Date.now()};
+    if(r.room.st==="play")startOnline();else{showRoom();pollRoom()}
+  }catch(e){$("#oErr").textContent="Không kết nối được máy chủ."}
+}
+function showRoom(){
+  const r=O.room;$("#oLobby").hidden=true;$("#oPlay").hidden=true;$("#oEnd").hidden=true;$("#oRoom").hidden=false;
+  $("#oRoom").innerHTML=`<div class="roomg"><div class="qrbox">${QR.svg(roomUrl(r.code),190)}<small>Quét để vào phòng</small></div>
+    <div><div class="note">Mã phòng</div><div class="rcode">${r.code}</div><p class="note">Unit ${r.unit} · ${r.len} câu · mỗi câu 15 giây.<br>Bạn vào trang, chọn <b>Trò chơi → Tỉ thí 1-1 → Vào phòng</b> và nhập mã này, hoặc quét mã QR. Em cũng có thể bấm <b>⚔️ Mời</b> cạnh tên bạn bè đang online ở danh sách bên dưới.</p>
+    <p class="wait">⏳ Đang chờ bạn vào phòng…</p><button class="btn light sm" id="oCancel">Hủy phòng</button></div></div>`;
+  $("#oCancel").onclick=()=>leaveRoom(true);drawFriends();
+}
+function pollRoom(){clearTimeout(O.pt);O.pt=setTimeout(async()=>{if(!O||!O.active||O.started)return;
+  try{const r=await oapi("state",{code:O.room.code});if(r.gone){toast("Phòng đã đóng.");return leaveRoom(false)}
+    if(r.ok){O.room=r.room;O.off=r.now-Date.now();if(r.room.st==="play")return startOnline()}}catch(e){}pollRoom()},2500)}
+async function leaveRoom(send){if(!O)return;const code=O.room&&O.room.code;clearTimeout(O.pt);clearTimeout(O.nx);clearInterval(O.tm);clearInterval(O.sync);O.active=false;
+  if(send&&code)try{oapi("leave",{code})}catch(e){}
+  O=null;if(document.querySelector("#tro-choi.on"))renderOnline()}
+const sNow=()=>Date.now()+(O?O.off:0);
+function startOnline(){
+  if(O.started)return;O.started=true;clearTimeout(O.pt);
+  Object.assign(O,{qs:genQs(O.room.seed,O.room.len),i:-1,pts:0,ok:0,dmg:0,done:false,opp:null});
+  const meN=ACCT.name,opN=O.role==="host"?O.room.gn:O.room.hn,opC=O.role==="host"?O.room.gc:O.room.hc;O.opN=opN;
+  duelTab("on");$("#oLobby").hidden=true;$("#oRoom").hidden=true;$("#oEnd").hidden=true;$("#oPlay").hidden=false;
+  $("#oP1").textContent=meN+" (em)";$("#oP2").textContent=opN+" · "+opC;updOHp();$("#oQ").innerHTML="";$("#oPad").innerHTML="";
+  const tick=()=>{const s=Math.ceil((O.room.start-sNow())/1000);if(s>0){$("#oMsg").innerHTML=`<span class="cd">Bắt đầu sau ${s}…</span>`;O.nx=setTimeout(tick,250)}else{$("#oMsg").textContent="";nextOnline()}};tick();
+  O.sync=setInterval(()=>syncOnline(),2500);$("#oPlay").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function updOHp(){const me=100-((O.opp&&O.opp.dmg)||0),op=100-O.dmg;
+  $("#oHp1").style.width=Math.max(me,0)+"%";$("#oHpN1").textContent=Math.max(me,0)+" HP";$("#oHp2").style.width=Math.max(op,0)+"%";$("#oHpN2").textContent=Math.max(op,0)+" HP";
+  $("#oOpp").textContent=O.opp?(O.opp.done?`${O.opN} đã làm xong`:`${O.opN} đang ở câu ${Math.min(O.opp.i+1,O.room.len)}/${O.room.len}`):`Đang chờ ${O.opN}…`}
+async function syncOnline(){
+  if(!O||!O.active)return;
+  try{const r=await oapi("state",{code:O.room.code,p:{i:O.i,pts:O.pts,ok:O.ok,dmg:O.dmg,done:O.done}});if(!O||!r.ok)return;
+    O.room=r.room;const prev=O.opp;O.opp=r.opp;
+    if(O.opp&&prev&&O.opp.dmg>prev.dmg){const el=document.querySelector("#oPlay .pl.p1");el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit")}
+    updOHp();if(O.done&&O.dmg>=100)return endOnline("ko-win");const oppId=O.role==="host"?O.room.guest:O.room.host,gone=(O.room.left||[]).includes(oppId);
+    if(O.opp&&O.opp.dmg>=100&&!O.over)return endOnline("ko-lose");
+    if(O.done&&(gone||(O.opp&&O.opp.done)||(O.opp&&r.now-O.opp.t>45000)))return endOnline(gone?"left":"");
+    if(!O.done&&gone){$("#oMsg").innerHTML=`<span class="note">${esc(O.opN)} đã rời phòng. Em làm nốt để hoàn thành nhé.</span>`}
+  }catch(e){}
+}
+function nextOnline(){
+  if(!O||!O.active)return;O.i++;
+  if(O.i>=O.qs.length||O.dmg>=100){O.done=true;O.i=O.qs.length;$("#oQ").innerHTML=`<div class="big">✅ Em đã làm xong!</div>`;$("#oPad").innerHTML="";$("#oQn").textContent="";$("#oClock").textContent="";
+    $("#oMsg").innerHTML=O.dmg>=100?`<span style="color:var(--leaf)">💥 Em đã hạ gục đối thủ!</span>`:`Đang chờ ${esc(O.opN)} làm xong…`;syncOnline();return}
+  const q=O.qs[O.i];O.wait=false;$("#oQn").textContent=`Câu ${O.i+1}/${O.qs.length}`;showQ($("#oQ"),q);padBtns($("#oPad"),q,["A","B","C","D"],i=>onlineAns(i));
+  O.t0=Date.now();clearInterval(O.tm);
+  O.tm=setInterval(()=>{const left=Math.max(0,QTIME-(Date.now()-O.t0)),c=$("#oClock");c.textContent=Math.ceil(left/1000);c.classList.toggle("low",left<5000);
+    if(left<=0&&!O.wait){O.wait=true;clearInterval(O.tm);reveal($("#oPad"),q.a);$("#oMsg").textContent="⏰ Hết giờ!";O.nx=setTimeout(nextOnline,1300)}},100);
+}
+function onlineAns(i){
+  if(!O||!O.active||O.wait)return;O.wait=true;clearInterval(O.tm);const q=O.qs[O.i];
+  if(i===q.a){const left=Math.max(0,QTIME-(Date.now()-O.t0)),dmg=6+Math.round(6*left/QTIME);O.dmg+=dmg;O.ok++;O.pts+=100+Math.round(50*left/QTIME);
+    const el=document.querySelector("#oPlay .pl.p2");el.classList.remove("hit");void el.offsetWidth;el.classList.add("hit");
+    $("#oMsg").innerHTML=`<span style="color:var(--leaf)">⚡ Tấn công! −${dmg} HP</span>`;updOHp()}
+  else $("#oMsg").innerHTML=`<span style="color:var(--red)">✗ Chưa đúng</span>`;
+  reveal($("#oPad"),q.a,i===q.a?null:i);oapi("state",{code:O.room.code,p:{i:O.i+1,pts:O.pts,ok:O.ok,dmg:O.dmg,done:false}}).catch(()=>{});
+  O.nx=setTimeout(nextOnline,1200);
+}
+function endOnline(why){
+  if(!O||O.over)return;O.over=true;clearInterval(O.tm);clearInterval(O.sync);clearTimeout(O.nx);
+  const op=O.opp||{dmg:0,ok:0},me=100-op.dmg,them=100-O.dmg,lenQ=O.room.len,code=O.room.code;
+  const w=why==="ko-lose"?-1:why==="left"?1:(O.dmg===op.dmg?0:O.dmg>op.dmg?1:-1);
+  $("#oPlay").hidden=true;const e=$("#oEnd");e.hidden=false;
+  e.innerHTML=`<div class="trophy">${w>0?"🏆":w<0?"💪":"🤝"}</div><h3>${w>0?"Em đã thắng!":w<0?esc(O.opN)+" thắng lần này!":"Hòa!"}</h3>${why==="left"?`<p class="note">${esc(O.opN)} đã rời trận.</p>`:""}
+   <div class="cmp"><div style="border-color:var(--p1)"><span>${esc(ACCT.name)}</span><b style="color:var(--p1)">${Math.max(me,0)} HP</b><span class="note">${O.ok}/${lenQ} câu đúng</span></div><div class="vs">VS</div>
+   <div style="border-color:var(--p2)"><span>${esc(O.opN)}</span><b style="color:var(--p2)">${Math.max(them,0)} HP</b><span class="note">${op.ok||0}/${lenQ} câu đúng</span></div></div>
+   <div class="row" style="justify-content:center"><button class="btn" id="oBack">Về sảnh tỉ thí</button></div>`;
+  O.active=false;$("#oBack").onclick=()=>{e.hidden=true;O=null;renderOnline()};
+  try{oapi("leave",{code})}catch(err){}
+}
+addEventListener("pagehide",()=>{if(O&&O.active&&O.room&&navigator.sendBeacon)navigator.sendBeacon(API_URL,new Blob([JSON.stringify({action:"leave",u:ACCT.u,tok:ACCT.tok,code:O.room.code})],{type:"text/plain"}))});
+
+/* ---- bảng xếp hạng ---- */
+let BX="prog",BXD=null;
+document.querySelectorAll("#bxTabs button").forEach(b=>b.onclick=()=>{BX=b.dataset.b;document.querySelectorAll("#bxTabs button").forEach(x=>x.classList.toggle("on",x===b));drawBoard()});
+async function renderBoard(){
+  const L=$("#bxList");$("#bxMe").innerHTML="";
+  if(!API_URL){L.innerHTML=`<p class="note">Bảng xếp hạng chưa được bật.</p>`;return}
+  let key="";try{key=localStorage.getItem("e8statkey")||""}catch(e){}
+  if(!ACCT&&!(TEACHER&&key)){L.innerHTML=TEACHER?`<div class="card"><p class="note">Cô nhập mã thống kê để xem bảng xếp hạng.</p><div class="row"><input id="bxKey" type="password" placeholder="Mã thống kê"><button class="btn sm" id="bxGo">Xem</button></div></div>`:`<p class="note">Em đăng nhập để xem bảng xếp hạng.</p>`;
+    const g=$("#bxGo");if(g)g.onclick=()=>{try{localStorage.setItem("e8statkey",$("#bxKey").value.trim())}catch(e){}renderBoard()};return}
+  L.innerHTML=`<p class="note">Đang tải…</p>`;
+  try{if(ACCT)await syncNow();const r=ACCT?await oapi("board"):await api({action:"board",key});if(!r.ok){L.innerHTML=`<p class="note">${esc(r.err||"Chưa tải được.")}</p>`;return}BXD=r;drawBoard()}
+  catch(e){L.innerHTML=`<p class="note">Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại.</p>`}
+}
+function drawBoard(){
+  if(!BXD)return;const isP=BX==="prog",L=isP?BXD.prog:BXD.mock,my=isP?BXD.myProg:BXD.myMock,n=isP?BXD.nProg:BXD.nMock;
+  const val=x=>isP?`<b>${x[3]}</b><small>bước</small>`:`<b>${fmtPt(x[3])}</b><small>${x[4]} đề</small>`,medal=i=>["🥇","🥈","🥉"][i]||(i+1);
+  $("#bxNote").innerHTML=isP?"Xếp theo tổng số bước đã hoàn thành: 6 bước mỗi Unit (Unit 1–6) và 8 phần ôn ở mỗi mục Ôn thi giữa kì, cuối kì. Tối đa 52 bước."
+    :"Xếp theo điểm trung bình của lần làm cao nhất ở mỗi đề thi thử (giữa kì I, cuối kì I) em đã làm. Bằng điểm thì ai làm nhiều đề hơn xếp trên.";
+  $("#bxMe").innerHTML=ACCT?(my?`<div class="bxme">Hạng của em: <b>#${my.r}</b> / ${n} bạn · ${isP?my.row[3]+" bước":fmtPt(my.row[3])+" điểm"}</div>`:`<div class="bxme">${isP?"Em hoàn thành bước đầu tiên để có tên trên bảng nhé!":"Em làm một đề thi thử ở mục Ôn thi giữa kì hoặc cuối kì để có tên trên bảng nhé!"}</div>`):"";
+  $("#bxList").innerHTML=L.length?`<div class="bxt">`+L.map((x,i)=>`<div class="bxr ${ACCT&&x[0]===ACCT.u?"me":""} ${i<3?"top":""}"><span class="rk">${medal(i)}</span><span class="nm"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><span class="vl">${val(x)}</span></div>`).join("")+`</div>`
+    +`<p class="note" style="text-align:center">Cập nhật lúc ${new Date(BXD.t).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})} · Bảng làm mới vài phút một lần.</p>`:`<p class="note">Chưa có ai trên bảng này.</p>`;
+}
+$("#bxReload").onclick=renderBoard;
+
 /* ---------- INIT ---------- */
 document.querySelectorAll("#speed button").forEach(b=>b.onclick=()=>{setRate(parseFloat(b.dataset.r));speak("This is the reading speed.")});setRate(RATE);
 renderChips();renderVocab();quiz($("#rquiz"),READQ,"read",(r,n)=>recordStep("read",r/n));newListen();renderFill();newGame();
@@ -4543,7 +4852,7 @@ document.querySelectorAll("#tvStage button").forEach(x=>x.addEventListener("clic
 $("#tvSize").onchange=()=>{TV.size=Math.max(1,+$("#tvSize").value||40);try{localStorage.setItem("u4size",TV.size)}catch(e){}drawTV()};
 document.querySelectorAll("#wsSteps input,#wsLv,#wsKey,#wsHint").forEach(x=>x.onchange=renderWS);$("#wsPrint").onclick=printWS;
 renderTeacher();route();fitBar();
-renderAcctBtn();if(API_URL){if(!ACCT&&!TEACHER)showAcct();else if(ACCT){syncNow();flushLogs()}}
+renderAcctBtn();if(API_URL){if(!ACCT&&!TEACHER)showAcct();else if(ACCT){syncNow();flushLogs();pingNow();pendingJoin()}}
 </script>
 </body>
 </html>
