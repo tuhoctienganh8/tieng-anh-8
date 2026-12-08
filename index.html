@@ -2008,7 +2008,8 @@ let LISQ=[
  {q:"What did they eat in the evening?",opts:["Grilled fish","Noodles","Sticky rice cooked in bamboo tubes","Rice cakes"],a:2,why:"“ate sticky rice cooked in bamboo tubes” (cơm lam)."}];
 
 /* ---------- Chế độ giáo viên ---------- */
-const TEACHER_PIN="8888";
+const TEACHER_PIN_H="5e254b7b4d617c618cfb53f77e23b6087372e19e78a2024f67c84bf50164860b";
+async function pinOK(v){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("tienganh8-nvq:"+String(v).trim()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")===TEACHER_PIN_H}catch(e){return false}}
 function renderTeacher(){
   $("#tBar").hidden=!TEACHER;
   $("#tLink").textContent=TEACHER?"🔓 Đang ở chế độ giáo viên · Tắt":"🔐 Chế độ giáo viên";
@@ -2017,7 +2018,7 @@ $("#tLink").onclick=()=>{
   if(TEACHER){TEACHER=false;try{localStorage.removeItem("u4teacher")}catch(e){}renderTeacher();route();return}
   $("#tPin").hidden=!$("#tPin").hidden;$("#tPinIn").value="";$("#tPinIn").focus();
 };
-$("#tPin").onsubmit=e=>{e.preventDefault();if($("#tPinIn").value===TEACHER_PIN){TEACHER=true;try{localStorage.setItem("u4teacher","1")}catch(e){}$("#tPin").hidden=true;renderTeacher();route();toast("Đã mở tất cả các bước.")}else toast("Mã không đúng.")};
+$("#tPin").onsubmit=async e=>{e.preventDefault();if(await pinOK($("#tPinIn").value)){TEACHER=true;try{localStorage.setItem("u4teacher","1")}catch(e){}$("#tPin").hidden=true;renderTeacher();route();toast("Đã mở tất cả các bước.")}else toast("Mã không đúng.")};
 $("#tOff").onclick=()=>$("#tLink").click();
 
 /* ================= NHÃN KIẾN THỨC · GỢI Ý · CÂU TƯƠNG TỰ ================= */
@@ -4401,7 +4402,7 @@ $("#vcGo").onclick=startVCheck;
 document.querySelectorAll(".exw").forEach(d=>{d.innerHTML=d.dataset.w.split(",").map(w=>`<button>🔊 ${w}</button>`).join("");d.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>speak(d.dataset.w.split(",")[i]))});
 document.querySelectorAll("main > section").forEach(s=>{const sh=s.querySelector(".sh");if(sh)sh.outerHTML=stepHead(s.id)});
 captureU4();setupLevels();$("#rpMix").onclick=()=>personalPractice();initUnitSel();if(START_UNIT!==4&&UD[START_UNIT])setUnit(START_UNIT);else applyUnitDOM();
-$("#tvPinForm").onsubmit=e=>{e.preventDefault();if($("#tvPin").value===TEACHER_PIN){TEACHER=true;try{localStorage.setItem("u4teacher","1")}catch(err){}renderTeacher();renderTeacherHub();toast("Đã vào chế độ Giáo viên.")}else toast("Mã không đúng.")};
+$("#tvPinForm").onsubmit=async e=>{e.preventDefault();if(await pinOK($("#tvPin").value)){TEACHER=true;try{localStorage.setItem("u4teacher","1")}catch(err){}renderTeacher();renderTeacherHub();toast("Đã vào chế độ Giáo viên.")}else toast("Mã không đúng.")};
 $("#tvStart").onclick=startPresent;$("#tvStep").onchange=()=>{$("#tvLv").disabled=$("#tvStep").value==="test"};
 $("#tvPrev").onclick=()=>tvGo(-1);$("#tvNext").onclick=()=>tvGo(1);$("#tvShow").onclick=()=>{TV.show=!TV.show;drawTV()};$("#tvHintBtn").onclick=()=>{TV.hint=true;drawTV()};
 $("#tvExit").onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}$("#tvStage").hidden=true;$("#tvSetup").hidden=false};
