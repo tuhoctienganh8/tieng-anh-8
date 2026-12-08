@@ -424,7 +424,7 @@ function load(text,demo){
   }catch(e){m.className="msg err";m.textContent=e.message;}
 }
 $("#go").onclick=()=>load($("#raw").value,false);
-const API_URL="";
+const API_URL="https://script.google.com/macros/s/AKfycbxw0uFVdVBx0AewxNLLy5lq676d5aJe2yHAT5d56zExAOgMmTd6RtfcXnpX-SUb4Oky/exec";
 if(API_URL){$("#apiRow").hidden=false;try{$("#apiKey").value=localStorage.getItem("e8statkey")||""}catch(e){}}
 $("#apiLoad").onclick=async e=>{const m=$("#msg"),k=$("#apiKey").value.trim();if(!k){m.className="msg err";m.textContent="Cô nhập mã thống kê.";return}
   e.target.disabled=true;m.className="msg";m.textContent="Đang tải…";

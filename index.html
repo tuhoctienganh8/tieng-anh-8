@@ -4433,7 +4433,7 @@ const REV={
    exams:{A:{name:"Đề A",build:()=>ckBuild("A")},B:{name:"Đề B",build:()=>ckBuild("B")}},prac:()=>ckPrac(),refTitle:"Tóm tắt lý thuyết đề cương (Phần B, C)",ref:CK_REF})};
 
 /* ================= TÀI KHOẢN HỌC SINH + ĐỒNG BỘ GOOGLE SHEET ================= */
-const API_URL="";   /* link ứng dụng web Apps Script (…/exec). Để trống = chạy như cũ, không cần đăng nhập */
+const API_URL="https://script.google.com/macros/s/AKfycbxw0uFVdVBx0AewxNLLy5lq676d5aJe2yHAT5d56zExAOgMmTd6RtfcXnpX-SUb4Oky/exec";   /* link ứng dụng web Apps Script (…/exec). Để trống = chạy như cũ, không cần đăng nhập */
 const SYNC_RE=/^(u\d{1,2}p|gk1|ck1|e8unit)$/;
 const _origSet=Storage.prototype.setItem;
 const rawSet=(k,v)=>{try{_origSet.call(localStorage,k,v)}catch(e){}};
