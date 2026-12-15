@@ -1129,7 +1129,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
       <label class="fld">Mật khẩu (ít nhất 6 ký tự)<input id="aP2" type="password" autocomplete="new-password"></label>
       <label class="fld">Nhập lại mật khẩu<input id="aP3" type="password" autocomplete="new-password"></label>
       <button class="btn" type="submit">Tạo tài khoản</button>
-      <p class="note">Tạo xong, em chờ cô duyệt rồi mới đăng nhập được. Không dùng lại mật khẩu Facebook, Zalo.</p>
+      <p class="note">Em nhớ tên đăng nhập và mật khẩu để lần sau vào học tiếp. Không dùng lại mật khẩu Facebook, Zalo.</p>
     </form>
     <div id="aMig" hidden></div>
     <p class="amsg" id="aMsg"></p>
@@ -4600,6 +4600,7 @@ $("#aUp").onsubmit=async e=>{e.preventDefault();const f=e.target,name=$("#aName"
   if(!/^[a-z0-9._]{3,20}$/.test(u))return aMsg("Tên đăng nhập chỉ gồm chữ thường không dấu, số, dấu chấm hoặc gạch dưới (3–20 ký tự). Ví dụ: an.8a3");
   if(p.length<6)return aMsg("Mật khẩu cần ít nhất 6 ký tự.");if(p!==p2)return aMsg("Hai lần nhập mật khẩu chưa giống nhau.");
   busy(f,true);try{const r=await api({action:"register",u,name,cls,h:await sha256("tienganh8:"+u+":"+p)});
+    if(r.ok&&!r.pending){aTab("in");$("#aU").value=u;$("#aP").value=p;aMsg("✅ Đã tạo tài khoản "+u+". Đang vào học…",true);busy(f,false);$("#aIn").requestSubmit();return}
     if(r.ok){aTab("in");$("#aU").value=u;aMsg("✅ Đã tạo tài khoản "+u+". Em chờ cô duyệt rồi đăng nhập nhé.",true)}else aMsg(r.err)}
   catch(err){aMsg("Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại.")}finally{busy(f,false)}};
 $("#aIn").onsubmit=async e=>{e.preventDefault();const f=e.target,u=$("#aU").value.trim().toLowerCase(),p=$("#aP").value;if(!u||!p)return aMsg("Em nhập tên đăng nhập và mật khẩu.");
