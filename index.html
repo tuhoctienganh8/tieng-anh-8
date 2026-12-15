@@ -447,7 +447,7 @@ u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:
 .modecard.b{border-color:#e0a33a}
 .lvt{position:relative}.lvt.rec{box-shadow:0 0 0 3px #e0a33a inset}.recb{position:absolute;top:6px;right:8px;font-style:normal;font-size:.72rem;font-weight:800;background:#e0a33a;color:#fff;border-radius:999px;padding:2px 8px}
 .dvintro p{margin:.3em 0}.dvres{border:2px solid #e0a33a}.dvlv{font-size:1.35rem;margin-bottom:6px}.dvlv b{color:#5e3119}
-.dvbars{display:flex;flex-direction:column;gap:8px;margin-top:10px}.skrow{display:grid;grid-template-columns:180px 1fr 50px;gap:10px;align-items:center}.skrow .bar{height:10px;background:#eee2cf;border-radius:6px;overflow:hidden}.skrow .bar i{display:block;height:100%}.dvchg{font-weight:400;color:#8a7a68;font-size:.75rem}.skrow{grid-template-columns:180px 1fr 110px}
+.dvbars{display:flex;flex-direction:column;gap:8px;margin-top:10px}.skrow{display:grid;grid-template-columns:180px 1fr 50px;gap:10px;align-items:center}.skrow .bar{height:10px;background:#eee2cf;border-radius:6px;overflow:hidden}.skrow .bar i{display:block;height:100%}
 .opttag{display:inline-block;font-size:.72rem;font-weight:700;color:#2f6b8a;background:#e5f1f7;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px}.rvsep{font-size:.8rem;font-weight:800;color:#8a7a68;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
 .bxme{background:#fff6e5;border:1px solid #f0d9a8;border-radius:12px;padding:10px 14px;margin:8px 0 12px}
 .bxt{display:flex;flex-direction:column;gap:6px}.bxr{display:flex;align-items:center;gap:12px;background:#fffdf8;border:1px solid #eee2cf;border-radius:12px;padding:9px 14px}
@@ -1041,13 +1041,6 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 0 40px}
     <div id="dvBody"></div>
   </section>
 
-  <!-- ĐÁNH GIÁ SAU -->
-  <section id="danh-gia-sau">
-    <h2>📈 Bài đánh giá sau</h2>
-    <p class="lead">Sau thời gian ôn tập theo lộ trình, em làm bài này để thấy mình đã tiến bộ thế nào.</p>
-    <div id="dvBody2"></div>
-  </section>
-
   <!-- BẢNG XẾP HẠNG -->
   <section id="bxh">
     <a href="#home" class="back">← Trang chủ</a>
@@ -1300,11 +1293,10 @@ function ttsSpeak(text){
 }
 
 /* ---------- ĐIỀU HƯỚNG ---------- */
-const VIEWS=["home","u4","bao-cao","giao-vien","trinh-chieu","phieu","u-soon","tu-vung","phat-am","ngu-phap","bai-doc","nghe-hieu","de-luyen","luyen-nghe","tro-choi","nop-bai","giua-ki","cuoi-ki","bxh","dau-vao","danh-gia-sau"];
+const VIEWS=["home","u4","bao-cao","giao-vien","trinh-chieu","phieu","u-soon","tu-vung","phat-am","ngu-phap","bai-doc","nghe-hieu","de-luyen","luyen-nghe","tro-choi","nop-bai","giua-ki","cuoi-ki","bxh","dau-vao"];
 function route(){
   let id=location.hash.slice(1)||"home";
   if(typeof dvNeeded==="function"&&dvNeeded()&&id!=="dau-vao"&&!/^join=/.test(id)){history.replaceState(null,"","#dau-vao");id="dau-vao"}
-  else if(typeof postNeeded==="function"&&postNeeded()&&id!=="danh-gia-sau"&&!/^join=/.test(id)){history.replaceState(null,"","#danh-gia-sau");id="danh-gia-sau"}
   const jm=id.match(/^join=([A-Za-z0-9]{5})$/);
   if(jm&&typeof goJoin==="function"){const c=jm[1].toUpperCase();history.replaceState(null,"","#tro-choi");if(online()){ONLINE_PASS=true;JOIN_NEXT=c;id="tro-choi"}else{try{sessionStorage.setItem("e8join",c)}catch(e){}if(API_URL)showAcct("Em đăng nhập để vào phòng tỉ thí "+c+".");id="home"}}
   const m=id.match(/^u(\d+)$/);
@@ -1333,8 +1325,7 @@ function show(id){
   if(id==="phieu")renderWS();
   if(id==="nop-bai")renderSubmit();
   if(id==="bxh"&&typeof renderBoard==="function")renderBoard();
-  if(id==="dau-vao"&&typeof renderDV==="function")renderDV("pre");
-  if(id==="danh-gia-sau"&&typeof renderDV==="function")renderDV("post");
+  if(id==="dau-vao"&&typeof renderDV==="function")renderDV();
   document.querySelectorAll(`#${id} .lvbar`).forEach(b=>renderLevelBar(b.id.slice(6)));
   if(id==="tro-choi"&&typeof duelTab==="function"){if(!(typeof O!=="undefined"&&O&&O.active))duelTab(online()?"on":"loc");consumeJoin()}
   if(REV[id])REV[id].render();
@@ -4895,106 +4886,69 @@ const DVQ=[
  {g:"viet",u:2,k:"rw",q:"Lan runs faster than Mai.",cue:"(rewrite the sentence)",pre:"Mai runs",post:"",acc:["mai runs more slowly than lan","mai runs slower than lan","mai runs less fast than lan","mai runs less quickly than lan","mai runs not as fast as lan","mai doesn't run as fast as lan"],ans:"Mai runs more slowly than Lan.",why:"Đảo ý so sánh: Mai chạy chậm hơn Lan → more slowly than."},
  {g:"viet",u:3,k:"rw",q:"She likes playing the guitar. She doesn't like singing.",cue:"(use “but”)",pre:"She likes playing the guitar",post:"",acc:["she likes playing the guitar but she doesn't like singing","she likes playing the guitar but she does not like singing","she likes playing the guitar but doesn't like singing"],ans:"She likes playing the guitar, but she doesn't like singing.",why:"Câu ghép nối bằng “but” (trước but có dấu phẩy)."}
 ];
-const DV_PASSAGE2=`<p>Mai is a 13-year-old girl from Hue. She lives with her parents and her grandmother. Every Sunday, her grandmother teaches her how to cook traditional dishes. Mai likes making bánh bèo most because it looks beautiful and tastes delicious. On weekdays, Mai goes to school by bike. After school, she does her homework and then plays badminton with her neighbours. Mai uses the Internet for only one hour a day to look for information for her lessons. In the future, she wants to open a small restaurant to introduce Hue food to tourists.</p>`;
-const DVQ2=[
- {g:"am",u:1,k:"mc",q:"Choose the word whose underlined part is pronounced differently.",o:["c<u>oo</u>k","f<u>oo</u>t","sch<u>oo</u>l","w<u>oo</u>l"],a:2,why:"school /uː/; còn lại /ʊ/."},
- {g:"am",u:3,k:"mc",q:"Choose the word whose underlined part is pronounced differently.",o:["book<u>s</u>","map<u>s</u>","bag<u>s</u>","cat<u>s</u>"],a:2,why:"bags /z/; còn lại /s/."},
- {g:"am",u:5,k:"mc",q:"Choose the word whose underlined part is pronounced differently.",o:["u<u>s</u>ually","plea<u>s</u>ure","deci<u>s</u>ion","<u>s</u>ugar"],a:3,why:"sugar /ʃ/; còn lại /ʒ/."},
- {g:"am",u:2,k:"mc",q:"Choose the word that has a different stress pattern.",o:["relax","village","harvest","cattle"],a:0,why:"relax nhấn âm 2; còn lại nhấn âm 1."},
- {g:"am",u:4,k:"mc",q:"Choose the word that has a different stress pattern.",o:["museum","computer","tradition","heritage"],a:3,why:"heritage nhấn âm 1; còn lại nhấn âm 2."},
- {g:"ng",u:1,k:"mc",q:"My brother enjoys _______ model cars in his free time.",o:["build","to build","building","built"],a:2,why:"enjoy + V-ing."},
- {g:"ng",u:1,k:"mc",q:"She _______ doing housework. She thinks it's really boring.",o:["adores","loves","fancies","detests"],a:3,why:"detest = rất ghét, hợp với “boring”."},
- {g:"ng",u:2,k:"mc",q:"Farmers in my village work _______ than office workers.",o:["harder","more hard","hardly","more harder"],a:0,why:"hard là trạng từ ngắn → harder than."},
- {g:"ng",u:3,k:"mc",q:"It was raining heavily, _______ we stayed at home.",o:["but","so","or","because"],a:1,why:"Ý sau là kết quả của ý trước → so."},
- {g:"ng",u:4,k:"mc",q:"_______ do the Ê Đê people live? – In the Central Highlands.",o:["What","When","Where","Who"],a:2,why:"Hỏi nơi chốn → Where."},
- {g:"ng",u:5,k:"mc",q:"My grandmother gave me _______ red envelope with lucky money at Tết.",o:["a","an","the","(no article)"],a:0,why:"Danh từ số ít, nhắc đến lần đầu, bắt đầu bằng phụ âm → a."},
- {g:"ng",u:6,k:"mc",q:"If you _______ more vegetables, you will be healthier.",o:["eat","will eat","ate","eating"],a:0,why:"Câu điều kiện loại 1: If + hiện tại đơn, will + V."},
- {g:"doc",u:5,k:"mc",q:"Who teaches Mai how to cook?",o:["Her mother","Her grandmother","Her teacher","Her neighbour"],a:1,why:"“her grandmother teaches her how to cook traditional dishes”."},
- {g:"doc",u:2,k:"mc",q:"How does Mai go to school?",o:["On foot","By bus","By bike","By car"],a:2,why:"“Mai goes to school by bike”."},
- {g:"doc",u:6,k:"mc",q:"How long does Mai use the Internet every day?",o:["Half an hour","One hour","Two hours","Three hours"],a:1,why:"“for only one hour a day”."},
- {g:"doc",u:1,k:"mc",q:"What does Mai want to do in the future?",o:["Become a teacher","Open a small restaurant","Become a tour guide","Work in a hotel"],a:1,why:"“she wants to open a small restaurant”."},
- {g:"viet",u:1,k:"tx",q:"Making origami is a _______ activity. (relax)",acc:["relaxing"],why:"Trước danh từ activity cần tính từ → relaxing."},
- {g:"viet",u:4,k:"tx",q:"The Hmong people are famous for their _______ clothes. (colour)",acc:["colourful","colorful"],why:"Trước danh từ clothes cần tính từ → colourful."},
- {g:"viet",u:2,k:"rw",q:"Nam drives more carefully than his brother.",cue:"(rewrite the sentence)",pre:"Nam's brother drives",post:"",acc:["nam's brother drives less carefully than nam","nam's brother drives more carelessly than nam","nam's brother drives not as carefully as nam","nam's brother doesn't drive as carefully as nam"],ans:"Nam's brother drives less carefully than Nam.",why:"Đảo ý so sánh: anh trai lái kém cẩn thận hơn → less carefully than / more carelessly than."},
- {g:"viet",u:3,k:"rw",q:"We have a lot of homework. We can't go out.",cue:"(use “so”)",pre:"We have a lot of homework",post:"",acc:["we have a lot of homework so we can't go out","we have a lot of homework so we cannot go out"],ans:"We have a lot of homework, so we can't go out.",why:"Câu ghép nối bằng “so” (trước so có dấu phẩy)."}
-];
 const DV_LV={f:"Nền tảng",p:"Đạt chuẩn",c:"Thử thách"};
-/* Bài đánh giá sau mở từ ngày 18/12/2026 (giờ trên máy học sinh) */
-const POST_OPEN=new Date(2026,11,18,0,0,0);
-const DVSET={pre:{qs:DVQ,pass:DV_PASSAGE,body:"#dvBody",name:"bài đánh giá đầu vào"},post:{qs:DVQ2,pass:DV_PASSAGE2,body:"#dvBody2",name:"bài đánh giá sau"}};
 const dvGet=()=>jget("e8dv",null);
-const dvPostGet=()=>{const d=dvGet();return d&&d.post?d.post:null};
 function dvRec(){const d=dvGet();return d&&d.lv?d.lv:null}
-const postOpen=()=>Date.now()>=POST_OPEN.getTime();
 function dvNeeded(){return !!(API_URL&&ACCT&&!TEACHER&&!dvGet())}
-function postNeeded(){return !!(API_URL&&ACCT&&!TEACHER&&dvGet()&&!dvPostGet()&&postOpen())}
-const DVS={pre:{ans:{},graded:false,warned:false},post:{ans:{},graded:false,warned:false}};
-const dvRes=m=>m==="pre"?dvGet():dvPostGet();
-function renderDV(m){
-  m=m||"pre";const S=DVS[m],set=DVSET[m],el=$(set.body),d=dvRes(m);
-  if(m==="post"&&!postOpen()&&!TEACHER){el.innerHTML=`<div class="card"><p>Bài đánh giá sau sẽ mở từ ngày <b>18/12/2026</b>. Trong lúc chờ, em tiếp tục học theo lộ trình nhé!</p><a class="btn" href="#home">Về trang chủ</a></div>`;return}
-  if(d&&!S.graded)return dvResult(m,d,false);
-  let h=`<div class="card dvintro"><p>Bài gồm <b>20 câu</b> trải đều Unit 1–6, làm trong khoảng <b>15 phút</b>, chia 4 phần: Ngữ âm, Từ vựng – Ngữ pháp, Đọc hiểu, Viết.</p>`+
-    (m==="pre"?`<p>Em làm <b>một lần</b> để trang biết em đang ở đâu và gợi ý mức học phù hợp. Không cần lo lắng: bài này <b>không tính điểm</b>, kết quả chỉ em và cô xem được.</p>`
-      :`<p>Bài này giúp em và cô thấy <b>em đã tiến bộ thế nào</b> so với bài đầu vào. Bài <b>không tính điểm</b>, em làm một lần, tự lực và trung thực nhé.</p>`)+`</div><div class="paper prpaper">`;
+let DV={ans:{},graded:false,warned:false};
+function renderDV(){
+  const el=$("#dvBody"),d=dvGet();
+  if(d&&!DV.graded)return dvResult(d,false);
+  let h=`<div class="card dvintro"><p>Bài gồm <b>20 câu</b> trải đều Unit 1–6, làm trong khoảng <b>15 phút</b>, chia 4 phần: Ngữ âm, Từ vựng – Ngữ pháp, Đọc hiểu, Viết.</p>
+    <p>Em làm <b>một lần</b> để trang biết em đang ở đâu và gợi ý mức học phù hợp. Không cần lo lắng: bài này <b>không tính điểm</b>, kết quả chỉ em và cô xem được.</p></div><div class="paper prpaper">`;
   let i=0,last="";
-  set.qs.forEach(q=>{
-    if(q.g!==last){last=q.g;h+=`<div class="rvsetname">${["am","ng","doc","viet"].indexOf(q.g)+1}. ${DV_G[q.g]}</div>`;if(q.g==="doc")h+=`<div class="ppass">${set.pass}</div><p class="note">Đọc đoạn văn trên và chọn đáp án đúng.</p>`;if(q.g==="viet")h+=`<p class="note">Câu 17–18: viết dạng đúng của từ trong ngoặc. Câu 19–20: viết lại câu.</p>`}
-    const n=i++,v=S.ans[n];
-    h+=`<div class="eq" data-i="${n}"><div class="eqt"><b>${n+1}.</b> ${q.q}${q.cue?` <span class="cue">${q.cue}</span>`:""}</div>`;
-    if(q.k==="mc")h+=`<div class="eopts">${q.o.map((t,j)=>`<button class="eo ${v===j?"sel":""}" data-j="${j}"><span class="L">${"ABCD"[j]}.</span> ${t}</button>`).join("")}</div>`;
-    else h+=`<div class="etx ${q.k==="rw"?"rw":""}"><span class="pre">${q.k==="rw"?"⇒ "+q.pre:"⇒"}</span><input data-i="${n}" value="${(v||"").replace(/"/g,"&quot;")}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+  DVQ.forEach(q=>{
+    if(q.g!==last){last=q.g;h+=`<div class="rvsetname">${["am","ng","doc","viet"].indexOf(q.g)+1}. ${DV_G[q.g]}</div>`;if(q.g==="doc")h+=`<div class="ppass">${DV_PASSAGE}</div><p class="note">Đọc đoạn văn trên và chọn đáp án đúng.</p>`;if(q.g==="viet")h+=`<p class="note">Câu 17–18: viết dạng đúng của từ trong ngoặc. Câu 19–20: viết lại câu.</p>`}
+    const n=i++,v=DV.ans[n],G=DV.graded,ok=G&&correctOf(q,v);
+    h+=`<div class="eq ${G?(ok?"right":"wrong"):""}" data-i="${n}"><div class="eqt"><b>${n+1}.</b> ${q.q}${q.cue?` <span class="cue">${q.cue}</span>`:""}</div>`;
+    if(q.k==="mc")h+=`<div class="eopts">${q.o.map((t,j)=>`<button class="eo ${v===j?"sel":""} ${G&&j===q.a?"ok":""} ${G&&v===j&&j!==q.a?"no":""}" data-j="${j}" ${G?"disabled":""}><span class="L">${"ABCD"[j]}.</span> ${t}</button>`).join("")}</div>`;
+    else h+=`<div class="etx ${q.k==="rw"?"rw":""}"><span class="pre">${q.k==="rw"?"⇒ "+q.pre:"⇒"}</span><input data-i="${n}" value="${(v||"").replace(/"/g,"&quot;")}" ${G?"disabled":""} class="${G?(ok?"ok":"no"):""}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+    if(G)h+=`<div class="ewhy">${ok?`<span class="ck ok">✓ Đúng</span>`:`<span class="ck no">✗ Đáp án: ${ansText(q)}</span>`} <span class="exp">${q.why}</span></div>`;
     h+=`</div>`;
   });
-  h+=`</div><div class="row" style="justify-content:center;margin:16px 0"><button class="btn dvSubmit">✅ Nộp bài</button></div>`;
+  h+=`</div>`;
+  if(!DV.graded)h+=`<div class="row" style="justify-content:center;margin:16px 0"><button class="btn" id="dvSubmit">✅ Nộp bài</button></div>`;
   el.innerHTML=h;
-  el.querySelectorAll(".eq").forEach(q=>{const i=+q.dataset.i;q.querySelectorAll(".eo").forEach(b=>b.onclick=()=>{S.ans[i]=+b.dataset.j;q.querySelectorAll(".eo").forEach(x=>x.classList.toggle("sel",x===b))})});
-  el.querySelectorAll("input").forEach(inp=>inp.oninput=()=>S.ans[+inp.dataset.i]=inp.value);
-  el.querySelector(".dvSubmit").onclick=()=>dvSubmit(m);
+  if(DV.graded)return;
+  el.querySelectorAll(".eq").forEach(q=>{const i=+q.dataset.i;q.querySelectorAll(".eo").forEach(b=>b.onclick=()=>{DV.ans[i]=+b.dataset.j;q.querySelectorAll(".eo").forEach(x=>x.classList.toggle("sel",x===b))})});
+  el.querySelectorAll("input").forEach(inp=>inp.oninput=()=>DV.ans[+inp.dataset.i]=inp.value);
+  $("#dvSubmit").onclick=dvSubmit;
 }
-function dvSubmit(m){
-  const S=DVS[m],qs=DVSET[m].qs;
-  const miss=qs.filter((q,i)=>S.ans[i]==null||String(S.ans[i]).trim()==="").length;
-  if(miss&&!S.warned){S.warned=true;toast(`Em còn ${miss} câu chưa làm. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.`);return}
+function dvSubmit(){
+  const miss=DVQ.filter((q,i)=>DV.ans[i]==null||String(DV.ans[i]).trim()==="").length;
+  if(miss&&!DV.warned){DV.warned=true;toast(`Em còn ${miss} câu chưa làm. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.`);return}
   const g={},wrong=[];let right=0;
-  qs.forEach((q,i)=>{const ok=correctOf(q,S.ans[i]);g[q.g]=g[q.g]||{r:0,t:0};g[q.g].t++;if(ok){g[q.g].r++;right++}else wrong.push(i+1)});
+  DVQ.forEach((q,i)=>{const ok=correctOf(q,DV.ans[i]);g[q.g]=g[q.g]||{r:0,t:0};g[q.g].t++;if(ok){g[q.g].r++;right++}else wrong.push(i+1)});
   const score=right*0.5,lv=score>=8?"c":score>=5?"p":"f",pct={};Object.keys(g).forEach(k=>pct[k]=Math.round(g[k].r/g[k].t*100));
   const weakG=Object.keys(DV_G).filter(k=>pct[k]<60);
-  const d={score,lv,pct,weak:weakG,wrong,ans:S.ans,at:Date.now()};
-  if(m==="pre"){rawSet("e8dv",JSON.stringify(d));
-    if(typeof queueLog==="function")queueLog("entry",{score:fmtPt(score),lv:DV_LV[lv],am:pct.am,ng:pct.ng,doc:pct.doc,viet:pct.viet,weak:weakG.map(k=>DV_G[k]).join(", "),wrong:wrong.join(", ")})}
-  else{const all=dvGet()||{};all.post=d;rawSet("e8dv",JSON.stringify(all));
-    if(typeof queueLog==="function")queueLog("mock",{ky:"Đánh giá sau",de:"20 câu (Unit 1–6)",total:fmtPt(score),parts:Object.keys(DV_G).map(k=>DV_G[k]+" "+pct[k]+"%").join(", ")+(all.score!=null?` | Đầu vào ${fmtPt(all.score)} → tăng ${fmtPt(score-all.score)}`:""),wrong:wrong.join(", ")})}
-  if(ACCT){dirty.e8dv=1;rawSet("e8dirty",JSON.stringify(dirty));syncNow()}
-  S.graded=true;dvResult(m,d,true);
+  const d={score,lv,pct,weak:weakG,wrong,at:Date.now()};
+  rawSet("e8dv",JSON.stringify(d));if(ACCT){dirty.e8dv=1;rawSet("e8dirty",JSON.stringify(dirty));syncNow()}
+  if(typeof queueLog==="function")queueLog("entry",{score:fmtPt(score),lv:DV_LV[lv],am:pct.am,ng:pct.ng,doc:pct.doc,viet:pct.viet,weak:weakG.map(k=>DV_G[k]).join(", "),wrong:wrong.join(", ")});
+  DV.graded=true;dvResult(d,true);
 }
-function dvResult(m,d,fresh){
-  const el=$(DVSET[m].body),lvn=DV_LV[d.lv],pre=m==="post"?dvGet():null;
-  const bars=Object.keys(DV_G).map(k=>{const a=d.pct[k]||0,b=pre&&pre.pct?pre.pct[k]:null;return `<div class="skrow"><span>${DV_G[k]}</span><div class="bar"><i style="width:${a}%;background:${a<60?"var(--red)":"var(--leaf)"}"></i></div><b>${a}%${b!=null?`<small class="dvchg"> (trước ${b}%)</small>`:""}</b></div>`}).join("");
-  let top;
-  if(m==="pre"){
-    const advice={f:"Em nên bắt đầu ở mức <b>Nền tảng</b> trong mỗi bước: có gợi ý, câu dễ hơn. Làm vững rồi chuyển lên Đạt chuẩn nhé.",p:"Em nên bắt đầu ở mức <b>Đạt chuẩn</b>. Khi đã đạt, em thử sức thêm với mức Thử thách.",c:"Em có nền tảng tốt! Em làm mức <b>Đạt chuẩn</b> để qua bước, rồi chinh phục mức <b>Thử thách</b> nhé."}[d.lv];
-    const weakTxt=d.weak&&d.weak.length?`Phần em cần chú ý: <b>${d.weak.map(k=>DV_G[k].toLowerCase()).join(", ")}</b>.`:"Em làm khá đều ở cả 4 phần, rất tốt!";
-    top=`<div class="dvlv lv-${d.lv}">${{f:"🌱",p:"🎯",c:"🚀"}[d.lv]} Gợi ý cho em: <b>${lvn}</b></div><p style="font-size:1.05rem">${advice} ${weakTxt}</p>
-      <p class="note">Kết quả bài đầu vào: <b>${fmtPt(d.score)}/10</b> · Trong mỗi bước học, mức gợi ý cho em được đánh dấu ⭐. Đây chỉ là gợi ý: em vẫn chọn được mức khác.</p>`;
-  }else{
-    const gain=pre&&pre.score!=null?d.score-pre.score:null;
-    top=`<div class="dvlv">📈 Bài đánh giá sau: <b>${fmtPt(d.score)}/10</b></div><p style="font-size:1.05rem">${gain==null?"":gain>0?`Em đã tiến bộ <b>+${fmtPt(gain)} điểm</b> so với bài đầu vào (${fmtPt(pre.score)}/10). Giỏi lắm! 🎉`:gain===0?`Em giữ được kết quả như bài đầu vào (${fmtPt(pre.score)}/10). Cố gắng thêm nhé!`:`Lần này thấp hơn bài đầu vào (${fmtPt(pre.score)}/10). Em xem lại các câu sai và ôn thêm theo lộ trình nhé.`}
-      ${d.weak&&d.weak.length?` Phần em nên ôn thêm: <b>${d.weak.map(k=>DV_G[k].toLowerCase()).join(", ")}</b>.`:""}</p>`;
-  }
-  el.innerHTML=`<div class="card dvres">${top}<div class="dvbars">${bars}</div>
-    <div class="row" style="justify-content:center;margin-top:14px;gap:10px"><a class="btn" href="#home">${m==="pre"?"▶ Bắt đầu học":"Về trang chủ"}</a>${d.ans?`<button class="btn light dvShow">Xem lại bài làm</button>`:""}</div></div>`;
-  const s=el.querySelector(".dvShow");if(s)s.onclick=()=>renderDVReview(m,d);
+function dvResult(d,fresh){
+  const el=$("#dvBody"),lvn=DV_LV[d.lv];
+  const advice={f:"Em nên bắt đầu ở mức <b>Nền tảng</b> trong mỗi bước: có gợi ý, câu dễ hơn. Làm vững rồi chuyển lên Đạt chuẩn nhé.",p:"Em nên bắt đầu ở mức <b>Đạt chuẩn</b>. Khi đã đạt, em thử sức thêm với mức Thử thách.",c:"Em có nền tảng tốt! Em làm mức <b>Đạt chuẩn</b> để qua bước, rồi chinh phục mức <b>Thử thách</b> nhé."}[d.lv];
+  const weakTxt=d.weak&&d.weak.length?`Phần em cần chú ý: <b>${d.weak.map(k=>DV_G[k].toLowerCase()).join(", ")}</b>.`:"Em làm khá đều ở cả 4 phần, rất tốt!";
+  const bars=Object.keys(DV_G).map(k=>`<div class="skrow"><span>${DV_G[k]}</span><div class="bar"><i style="width:${d.pct[k]||0}%;background:${(d.pct[k]||0)<60?"var(--red)":"var(--leaf)"}"></i></div><b>${d.pct[k]||0}%</b></div>`).join("");
+  el.innerHTML=`<div class="card dvres"><div class="dvlv lv-${d.lv}">${{f:"🌱",p:"🎯",c:"🚀"}[d.lv]} Gợi ý cho em: <b>${lvn}</b></div>
+    <p style="font-size:1.05rem">${advice} ${weakTxt}</p>
+    <p class="note">Kết quả bài đầu vào: <b>${fmtPt(d.score)}/10</b> · Trong mỗi bước học, mức gợi ý cho em được đánh dấu ⭐. Đây chỉ là gợi ý: em vẫn chọn được mức khác.</p>
+    <div class="dvbars">${bars}</div>
+    <div class="row" style="justify-content:center;margin-top:14px;gap:10px"><a class="btn" href="#home">▶ Bắt đầu học</a>${fresh?`<button class="btn light" id="dvShow">Xem lại bài làm</button>`:""}</div></div>`;
+  const s=$("#dvShow");if(s)s.onclick=()=>{renderDVReview()};
   if(fresh)window.scrollTo({top:0});
 }
-function renderDVReview(m,d){const set=DVSET[m],el=$(set.body),A=d.ans||{};let h=`<div class="row" style="margin-bottom:10px"><button class="btn light sm dvBack">← Kết quả</button></div><div class="paper prpaper">`,i=0,last="";
-  set.qs.forEach(q=>{if(q.g!==last){last=q.g;h+=`<div class="rvsetname">${DV_G[q.g]}</div>`;if(q.g==="doc")h+=`<div class="ppass">${set.pass}</div>`}
-    const n=i++,v=A[n],ok=correctOf(q,v);
+function renderDVReview(){const d=dvGet();renderDVInner();$("#dvBody").insertAdjacentHTML("afterbegin",`<div class="row" style="margin-bottom:10px"><button class="btn light sm" id="dvBackRes">← Kết quả</button></div>`);$("#dvBackRes").onclick=()=>dvResult(d,true);window.scrollTo({top:0})}
+function renderDVInner(){const el=$("#dvBody");const G=true;let h=`<div class="paper prpaper">`,i=0,last="";
+  DVQ.forEach(q=>{if(q.g!==last){last=q.g;h+=`<div class="rvsetname">${DV_G[q.g]}</div>`;if(q.g==="doc")h+=`<div class="ppass">${DV_PASSAGE}</div>`}
+    const n=i++,v=DV.ans[n],ok=correctOf(q,v);
     h+=`<div class="eq ${ok?"right":"wrong"}"><div class="eqt"><b>${n+1}.</b> ${q.q}${q.cue?` <span class="cue">${q.cue}</span>`:""}</div>`;
     if(q.k==="mc")h+=`<div class="eopts">${q.o.map((t,j)=>`<button class="eo ${v===j?"sel":""} ${j===q.a?"ok":""} ${v===j&&j!==q.a?"no":""}" disabled><span class="L">${"ABCD"[j]}.</span> ${t}</button>`).join("")}</div>`;
-    else h+=`<div class="etx ${q.k==="rw"?"rw":""}"><span class="pre">${q.k==="rw"?"⇒ "+q.pre:"⇒"}</span><input value="${String(v||"").replace(/"/g,"&quot;")}" disabled class="${ok?"ok":"no"}"></div>`;
+    else h+=`<div class="etx ${q.k==="rw"?"rw":""}"><span class="pre">${q.k==="rw"?"⇒ "+q.pre:"⇒"}</span><input value="${(v||"").replace(/"/g,"&quot;")}" disabled class="${ok?"ok":"no"}"></div>`;
     h+=`<div class="ewhy">${ok?`<span class="ck ok">✓ Đúng</span>`:`<span class="ck no">✗ Đáp án: ${ansText(q)}</span>`} <span class="exp">${q.why}</span></div></div>`});
-  el.innerHTML=h+`</div>`;el.querySelector(".dvBack").onclick=()=>dvResult(m,d,true);window.scrollTo({top:0})}
+  el.innerHTML=h+`</div>`}
+
 /* ---------- INIT ---------- */
 document.querySelectorAll("#speed button").forEach(b=>b.onclick=()=>{setRate(parseFloat(b.dataset.r));speak("This is the reading speed.")});setRate(RATE);
 renderChips();renderVocab();quiz($("#rquiz"),READQ,"read",(r,n)=>recordStep("read",r/n));newListen();renderFill();newGame();
