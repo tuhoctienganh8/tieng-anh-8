@@ -444,6 +444,7 @@ body.locked{overflow:hidden}
 .oopp{text-align:center;color:#7a6a58;font-size:.9rem;margin:4px 0}.cd{font-size:1.4rem;font-weight:800;color:#8a4b2a}
 .invbox{position:fixed;right:16px;bottom:16px;z-index:150;background:#fffdf8;border:2px solid #8a4b2a;border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:10px;max-width:320px}.invbox .row{gap:8px}
 .modecard.b{border-color:#e0a33a}
+.opttag{display:inline-block;font-size:.72rem;font-weight:700;color:#2f6b8a;background:#e5f1f7;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px}.rvsep{font-size:.8rem;font-weight:800;color:#8a7a68;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
 .bxme{background:#fff6e5;border:1px solid #f0d9a8;border-radius:12px;padding:10px 14px;margin:8px 0 12px}
 .bxt{display:flex;flex-direction:column;gap:6px}.bxr{display:flex;align-items:center;gap:12px;background:#fffdf8;border:1px solid #eee2cf;border-radius:12px;padding:9px 14px}
 .bxr .rk{width:34px;text-align:center;font-weight:800;color:#8a7a68;font-size:1.05rem}.bxr.top .rk{font-size:1.5rem}.bxr .nm{flex:1;min-width:0}.bxr .nm small{display:block;color:#8a7a68}
@@ -4359,6 +4360,10 @@ const gkv=x=>typeof x==="function"?x():x;
 const GK_ORDER=["I","II","III","IV","V","VI","VII","VIII"];
 function makeReview(cfg){
   const R={cfg,S:(()=>{try{return JSON.parse(localStorage.getItem(cfg.key)||"{}")}catch(e){return {}}})(),PR:null,X:null,P:null,armed:false};
+  /* Phần I (Nghe) là mục tự chọn riêng; lộ trình bắt buộc đi từ Phần II đến Phần VIII */
+  const PORDER=GK_ORDER.filter(p=>p!=="I");
+  if(R.S.ps==null){const o=R.S.step||0;R.S.ps=Math.max(0,o-1);R.S.lis=o>=1}
+  const syncStep=()=>{R.S.step=Math.min(R.S.ps,PORDER.length)+(R.S.lis?1:0)};syncStep();
   R.S.res=R.S.res||{};R.S.pd=R.S.pd||{};
   const save=()=>{try{localStorage.setItem(cfg.key,JSON.stringify(R.S))}catch(e){}};
   const root=document.getElementById(cfg.sec),$$=s=>root.querySelector(s);
@@ -4383,11 +4388,16 @@ function makeReview(cfg){
       ${r?`<p style="margin:0 0 10px">Lần gần nhất: <b>${fmtPt(r.total)}</b> điểm · Cao nhất: <b>${fmtPt(r.best)}</b></p>`:""}
       <button class="btn" data-ex="${id}">${r?"Làm lại":"▶ Làm bài"}</button></div>`};
     let h=`<div class="gkgrid">${ids.map(card).join("")}</div>`;
-    const st=R.S.step||0,nParts=GK_ORDER.length;
-    h+=`<h3 style="margin:26px 0 6px">Lộ trình ôn theo đề cương</h3><p class="lead" style="margin:0 0 12px">Em học lần lượt từ <b>Phần I</b> đến <b>Phần VIII</b>. Làm đúng từ 70% một phần thì mở phần tiếp theo.${w.length?` Theo bài thi thử gần nhất, em làm đúng dưới 50% ở <b>${w.map(p=>"phần "+p).join(", ")}</b> (đánh dấu 🎯), em hãy làm thật kỹ các phần này.`:""}</p>
+    const st=R.S.ps||0,nParts=PORDER.length;
+    h+=`<h3 style="margin:26px 0 6px">Lộ trình ôn theo đề cương</h3><p class="lead" style="margin:0 0 12px"><b>Phần I (Nghe)</b> là mục riêng, em làm lúc nào cũng được. Lộ trình bắt đầu từ <b>Phần II</b> đến <b>Phần VIII</b>: làm đúng từ 70% một phần thì mở phần tiếp theo.${w.length?` Theo bài thi thử gần nhất, em làm đúng dưới 50% ở <b>${w.map(p=>"phần "+p).join(", ")}</b> (đánh dấu 🎯), em hãy làm thật kỹ các phần này.`:""}</p>
       <div class="rvprog"><div class="bar"><i style="width:${Math.round(Math.min(st,nParts)/nParts*100)}%"></i></div><span>${Math.min(st,nParts)}/${nParts} phần${st>=nParts?" · 🏆 Hoàn thành!":""}</span></div><div class="rvpath">`;
-    h+=GK_ORDER.map((p,k)=>{const stt=k<st?"done":(k===st||(typeof TEACHER!=="undefined"&&TEACHER))?"open":"lock",sets=R.PR[p],n=sets.reduce((a,x)=>a+x.qs.length,0),best=(R.S.best||{})[p];
-      return `<div class="rvstep ${stt} ${w.includes(p)?"need":""}"><div class="rvnum">${stt==="done"?"✓":stt==="lock"?"🔒":k+1}</div>
+    {const p="I",sets=R.PR[p],n=sets.reduce((a,x)=>a+x.qs.length,0),best=(R.S.best||{})[p];
+      h+=`<div class="rvstep lisopt ${R.S.lis?"done":"open"} ${w.includes(p)?"need":""}"><div class="rvnum">${R.S.lis?"✓":"🎧"}</div>
+        <div class="rvinfo"><span class="ptag">Phần I</span> <b>${PART_TITLE[p]}</b> <span class="opttag">Tự chọn</span>${w.includes(p)?`<span class="needtag">🎯 Em cần luyện</span>`:""}
+        <small>${sets.map(x=>x.name).join(" · ")} · ${n} câu${best!=null?` · Lần tốt nhất: ${best}/${n}`:""} · Không bắt buộc để mở Phần II</small></div>
+        <button class="btn ${R.S.lis?"light":"alt"} sm rvgo" data-p="I">${R.S.lis?"Làm lại":"🎧 Luyện nghe"}</button></div><div class="rvsep">Lộ trình bắt buộc</div>`}
+    h+=PORDER.map((p,k)=>{const stt=k<st?"done":(k===st||(typeof TEACHER!=="undefined"&&TEACHER))?"open":"lock",sets=R.PR[p],n=sets.reduce((a,x)=>a+x.qs.length,0),best=(R.S.best||{})[p];
+      return `<div class="rvstep ${stt} ${w.includes(p)?"need":""}"><div class="rvnum">${stt==="done"?"✓":stt==="lock"?"🔒":p}</div>
         <div class="rvinfo"><span class="ptag">Phần ${p}</span> <b>${PART_TITLE[p]}</b>${w.includes(p)?`<span class="needtag">🎯 Em cần luyện</span>`:""}
         <small>${sets.map(x=>x.name).join(" · ")} · ${n} câu${best!=null?` · Lần tốt nhất: ${best}/${n}`:""}</small></div>
         <button class="btn ${stt==="open"?"":"light"} sm rvgo" data-p="${p}" ${stt==="lock"?"disabled":""}>${stt==="done"?"Làm lại":stt==="open"?"▶ Học":"Chưa mở"}</button></div>`}).join("")+`</div>`;
@@ -4468,8 +4478,8 @@ function makeReview(cfg){
     R.P={p,sets,qs,ans:{},graded:false};$$(".rvHub").hidden=true;$$(".rvExam").hidden=true;$$(".rvPlay").hidden=false;pdraw();top();
   }
   function pdraw(){
-    const G=R.P,{p,sets,qs}=G,el=$$(".rvPlay"),k=GK_ORDER.indexOf(p);
-    let h=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><div><span class="ptag">Phần ${p}</span> <b>${PART_TITLE[p]}</b> · Bước ${k+1}/${GK_ORDER.length}</div><button class="btn light sm rvpBack">← Lộ trình</button></div>`;
+    const G=R.P,{p,sets,qs}=G,el=$$(".rvPlay"),k=PORDER.indexOf(p);
+    let h=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><div><span class="ptag">Phần ${p}</span> <b>${PART_TITLE[p]}</b> · ${p==="I"?"Tự chọn":`Bước ${k+1}/${PORDER.length}`}</div><button class="btn light sm rvpBack">← Lộ trình</button></div>`;
     let idx=0;
     sets.forEach((set,si)=>{
       h+=`<div class="paper prpaper rvset"><div class="rvsetname">${sets.length>1?String.fromCharCode(65+si)+". ":""}${set.name}</div>`;
@@ -4498,13 +4508,13 @@ function makeReview(cfg){
         if(miss&&!G.warned){G.warned=true;toast(`Em còn ${miss} câu chưa làm. Bấm Kiểm tra lần nữa nếu vẫn muốn nộp.`);return}
         G.graded=true;G.right=qs.filter((x,i)=>correctOf(x.q,G.ans[i])).length;G.pass=G.right>=passNeed(n);
         R.S.best=R.S.best||{};R.S.best[G.p]=Math.max(R.S.best[G.p]||0,G.right);
-        if(G.pass&&(R.S.step||0)===k)R.S.step=k+1;
+        if(G.pass&&p==="I")R.S.lis=true;else if(G.pass&&(R.S.ps||0)===k)R.S.ps=k+1;syncStep();
         save();pdraw();$$(".rvpFoot").scrollIntoView({behavior:"smooth",block:"center"});
       };
     }else{
-      const nextP=GK_ORDER[k+1],canNext=nextP&&(R.S.step||0)>k;
-      foot.innerHTML=`<div class="prres ${G.pass?"ok":"no"}"><b>${G.right}/${n} câu đúng.</b> ${G.pass?(nextP?`Tuyệt vời! Em đã mở <b>Phần ${nextP}</b>.`:`Xuất sắc! Em đã hoàn thành cả lộ trình ôn theo đề cương 🏆`):`Em cần đúng ít nhất ${passNeed(n)}/${n} câu để mở phần tiếp theo. Xem lại giải thích rồi làm lại nhé!`}</div>
-        <div class="row" style="justify-content:center;margin-top:12px">${G.pass&&canNext?`<button class="btn rvpNext">Học Phần ${nextP} →</button>`:""}<button class="btn light rvpRedo">Làm lại phần này</button><button class="btn light rvpList">Lộ trình</button></div>`;
+      const isL=p==="I",nextP=isL?PORDER[Math.min(R.S.ps||0,PORDER.length-1)]:PORDER[k+1],canNext=nextP&&(isL||(R.S.ps||0)>k);
+      foot.innerHTML=`<div class="prres ${G.pass?"ok":"no"}"><b>${G.right}/${n} câu đúng.</b> ${isL?(G.pass?`Tốt lắm! Em đã hoàn thành phần luyện nghe.`:`Em cần đúng ít nhất ${passNeed(n)}/${n} câu để hoàn thành phần nghe. Phần này tự chọn, em vẫn học tiếp lộ trình bình thường.`):G.pass?(nextP?`Tuyệt vời! Em đã mở <b>Phần ${nextP}</b>.`:`Xuất sắc! Em đã hoàn thành cả lộ trình ôn theo đề cương 🏆`):`Em cần đúng ít nhất ${passNeed(n)}/${n} câu để mở phần tiếp theo. Xem lại giải thích rồi làm lại nhé!`}</div>
+        <div class="row" style="justify-content:center;margin-top:12px">${(G.pass||isL)&&canNext?`<button class="btn rvpNext">Học Phần ${nextP} →</button>`:""}<button class="btn light rvpRedo">Làm lại phần này</button><button class="btn light rvpList">Lộ trình</button></div>`;
       if($$(".rvpNext"))$$(".rvpNext").onclick=()=>open(nextP);
       $$(".rvpRedo").onclick=()=>open(G.p);$$(".rvpList").onclick=()=>R.render();
     }
